@@ -1,4 +1,3 @@
-
 {
   "nav": {
     "services": "Services",
@@ -29,5 +28,41 @@
       "primaryButton": "Analytics",
       "secondaryButton": "Case Studies"
     }
+  },
+  "services": {
+    "title": "Our Services",
+    "webDev": {
+      "title": "Web Development",
+      "description": "Custom web applications built with cutting-edge technologies"
+    },
+    "consulting": {
+      "title": "IT Consulting",
+      "description": "Expert guidance for your digital transformation journey"
+    }
+  },
+  "portfolio": {
+    "title": "Our Portfolio",
+    "projects": {
+      "ecommerce": {
+        "title": "E-Commerce Platform",
+        "description": "Modern online shopping experience",
+        "tech": "React, Node.js"
+      },
+      "healthcare": {
+        "title": "Healthcare Dashboard",
+        "description": "Patient management system",
+        "tech": "TypeScript, React"
+      },
+      "finance": {
+        "title": "Financial Analytics",
+        "description": "Real-time data visualization",
+        "tech": "React, Python"
+      }
+    }
+  },
+  "contact": {
+    "title": "Ready to Transform Your Business?",
+    "description": "Let's discuss how we can help you achieve your digital goals with our expertise in software development and consulting.",
+    "button": "Contact Us"
   }
 }

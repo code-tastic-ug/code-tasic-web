@@ -1,4 +1,3 @@
-
 {
   "nav": {
     "services": "Dienstleistungen",
@@ -29,5 +28,41 @@
       "primaryButton": "Analytik",
       "secondaryButton": "Fallstudien"
     }
+  },
+  "services": {
+    "title": "Unsere Dienstleistungen",
+    "webDev": {
+      "title": "Webentwicklung",
+      "description": "Maßgeschneiderte Webanwendungen mit modernsten Technologien"
+    },
+    "consulting": {
+      "title": "IT-Beratung",
+      "description": "Professionelle Begleitung auf Ihrem digitalen Transformationsweg"
+    }
+  },
+  "portfolio": {
+    "title": "Unser Portfolio",
+    "projects": {
+      "ecommerce": {
+        "title": "E-Commerce-Plattform",
+        "description": "Moderne Online-Shopping-Erfahrung",
+        "tech": "React, Node.js"
+      },
+      "healthcare": {
+        "title": "Gesundheitswesen-Dashboard",
+        "description": "Patientenmanagementsystem",
+        "tech": "TypeScript, React"
+      },
+      "finance": {
+        "title": "Finanzanalyse",
+        "description": "Echtzeit-Datenvisualisierung",
+        "tech": "React, Python"
+      }
+    }
+  },
+  "contact": {
+    "title": "Bereit für die Transformation Ihres Unternehmens?",
+    "description": "Lassen Sie uns besprechen, wie wir Ihnen mit unserer Expertise in Softwareentwicklung und Beratung bei der Erreichung Ihrer digitalen Ziele helfen können.",
+    "button": "Kontaktieren Sie uns"
   }
 }
