@@ -14,7 +14,7 @@ const ContactSection = () => {
         <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
           {t('contact.description')}
         </p>
-        <Button className="bg-primary hover:bg-primary-dark text-white text-lg px-8 py-6">
+        <Button className="bg-primary hover:bg-primary-dark text-white text-lg px-8 py-6" onClick={() => window.location.href = 'mailto:florian@codetastic.de'}>
           {t('contact.button')}
         </Button>
       </div>

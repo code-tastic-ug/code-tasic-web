@@ -41,22 +41,22 @@
     }
   },
   "portfolio": {
-    "title": "Our Portfolio",
+    "title": "Unser Portfolio",
     "projects": {
       "ecommerce": {
-        "title": "E-Commerce Platform",
-        "description": "Modern online shopping experience",
-        "tech": "React, Node.js"
+        "title": "Sporttotal.tv",
+        "description": "Whitelabel Streaming Plattform",
+        "tech": "React, Next.js, Redis, Rails"
       },
       "healthcare": {
-        "title": "Healthcare Dashboard",
-        "description": "Patient management system",
-        "tech": "TypeScript, React"
+        "title": "Trakster - Fleetmanagement",
+        "description": "Fahrzeugverwaltungssystem",
+        "tech": "TypeScript, React, Python"
       },
       "finance": {
-        "title": "Financial Analytics",
-        "description": "Real-time data visualization",
-        "tech": "React, Python"
+        "title": "Zattoo",
+        "description": "B2B Self-Service Streaming Plattform",
+        "tech": "React, Rails"
       }
     }
   },

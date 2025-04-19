@@ -5,12 +5,12 @@ import { useTranslation } from "react-i18next";
 
 const PortfolioSection = () => {
   const { t } = useTranslation();
-  
+
   const projects = ["ecommerce", "healthcare", "finance"];
   const images = [
-    "https://images.unsplash.com/photo-1649972904349-6e44c42644a7?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&q=80",
-    "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=800&q=80"
+    "/sporttotal.jpg",
+    "/trakster.jpg",
+    "/zattoo.jpg"
   ];
 
   return (
@@ -23,10 +23,10 @@ const PortfolioSection = () => {
           {projects.map((project, index) => (
             <Card key={project} className="group hover:shadow-lg transition-shadow overflow-hidden">
               <AspectRatio ratio={16 / 9}>
-                <img 
-                  src={images[index]} 
+                <img
+                  src={images[index]}
                   alt={t(`portfolio.projects.${project}.title`)}
-                  className="object-cover w-full h-full transition-transform group-hover:scale-105"
+                  className="object-contain w-full h-full transition-transform group-hover:scale-105"
                 />
               </AspectRatio>
               <CardContent className="p-6">
