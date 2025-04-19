@@ -11,6 +11,7 @@ const Navbar = () => {
             <a href="#services" className="hover:text-primary transition-colors">Services</a>
             <a href="#portfolio" className="hover:text-primary transition-colors">Portfolio</a>
             <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
+            <a href="#imprint" className="hover:text-primary transition-colors">Imprint</a>
             <Button className="bg-primary hover:bg-primary-dark text-white">Get Started</Button>
           </div>
         </div>
