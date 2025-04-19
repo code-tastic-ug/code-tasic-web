@@ -1,6 +1,7 @@
 
 import React from "react";
 import { Computer, Code, LineChart } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import {
   Carousel,
   CarouselContent,
@@ -10,7 +11,7 @@ import Autoplay from "embla-carousel-autoplay";
 import HeroSlide from "./hero/HeroSlide";
 
 const HeroSection = () => {
-  // Create a ref for the autoplay plugin
+  const { t } = useTranslation();
   const plugin = React.useRef(
     Autoplay({ delay: 5000, stopOnInteraction: false })
   );
@@ -29,33 +30,33 @@ const HeroSection = () => {
           <CarouselContent>
             <CarouselItem>
               <HeroSlide
-                title="State of the Art"
-                highlightedTitle="Software Solutions"
-                description="We craft exceptional web applications and provide expert consulting services to transform your digital presence."
-                primaryButtonText="Start Project"
-                secondaryButtonText="Learn More"
+                title={t('hero.slide1.title')}
+                highlightedTitle={t('hero.slide1.highlightedTitle')}
+                description={t('hero.slide1.description')}
+                primaryButtonText={t('hero.slide1.primaryButton')}
+                secondaryButtonText={t('hero.slide1.secondaryButton')}
                 Icon={Computer}
               />
             </CarouselItem>
 
             <CarouselItem>
               <HeroSlide
-                title="Modern Development"
-                highlightedTitle="Best Practices"
-                description="Using cutting-edge technologies and agile methodologies to deliver robust and scalable solutions."
-                primaryButtonText="Our Process"
-                secondaryButtonText="Technologies"
+                title={t('hero.slide2.title')}
+                highlightedTitle={t('hero.slide2.highlightedTitle')}
+                description={t('hero.slide2.description')}
+                primaryButtonText={t('hero.slide2.primaryButton')}
+                secondaryButtonText={t('hero.slide2.secondaryButton')}
                 Icon={Code}
               />
             </CarouselItem>
 
             <CarouselItem>
               <HeroSlide
-                title="Data-Driven"
-                highlightedTitle="Solutions"
-                description="Transform your business with intelligent analytics and data-driven decision making."
-                primaryButtonText="Analytics"
-                secondaryButtonText="Case Studies"
+                title={t('hero.slide3.title')}
+                highlightedTitle={t('hero.slide3.highlightedTitle')}
+                description={t('hero.slide3.description')}
+                primaryButtonText={t('hero.slide3.primaryButton')}
+                secondaryButtonText={t('hero.slide3.secondaryButton')}
                 Icon={LineChart}
               />
             </CarouselItem>

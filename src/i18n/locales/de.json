@@ -1,0 +1,33 @@
+
+{
+  "nav": {
+    "services": "Dienstleistungen",
+    "portfolio": "Portfolio",
+    "contact": "Kontakt",
+    "imprint": "Impressum",
+    "getStarted": "Loslegen"
+  },
+  "hero": {
+    "slide1": {
+      "title": "Modernste",
+      "highlightedTitle": "Softwarelösungen",
+      "description": "Wir entwickeln außergewöhnliche Webanwendungen und bieten Experten-Beratung zur Transformation Ihrer digitalen Präsenz.",
+      "primaryButton": "Projekt starten",
+      "secondaryButton": "Mehr erfahren"
+    },
+    "slide2": {
+      "title": "Moderne Entwicklung",
+      "highlightedTitle": "Best Practices",
+      "description": "Wir nutzen modernste Technologien und agile Methoden, um robuste und skalierbare Lösungen zu liefern.",
+      "primaryButton": "Unser Prozess",
+      "secondaryButton": "Technologien"
+    },
+    "slide3": {
+      "title": "Datengesteuerte",
+      "highlightedTitle": "Lösungen",
+      "description": "Transformieren Sie Ihr Unternehmen mit intelligenter Analytik und datengesteuerten Entscheidungen.",
+      "primaryButton": "Analytik",
+      "secondaryButton": "Fallstudien"
+    }
+  }
+}

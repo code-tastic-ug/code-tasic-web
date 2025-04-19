@@ -1,0 +1,33 @@
+
+{
+  "nav": {
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "contact": "Contact",
+    "imprint": "Imprint",
+    "getStarted": "Get Started"
+  },
+  "hero": {
+    "slide1": {
+      "title": "State of the Art",
+      "highlightedTitle": "Software Solutions",
+      "description": "We craft exceptional web applications and provide expert consulting services to transform your digital presence.",
+      "primaryButton": "Start Project",
+      "secondaryButton": "Learn More"
+    },
+    "slide2": {
+      "title": "Modern Development",
+      "highlightedTitle": "Best Practices",
+      "description": "Using cutting-edge technologies and agile methodologies to deliver robust and scalable solutions.",
+      "primaryButton": "Our Process",
+      "secondaryButton": "Technologies"
+    },
+    "slide3": {
+      "title": "Data-Driven",
+      "highlightedTitle": "Solutions",
+      "description": "Transform your business with intelligent analytics and data-driven decision making.",
+      "primaryButton": "Analytics",
+      "secondaryButton": "Case Studies"
+    }
+  }
+}
