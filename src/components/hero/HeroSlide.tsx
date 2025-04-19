@@ -1,6 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { LucideIcon } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface HeroSlideProps {
   title: string;
@@ -19,6 +20,8 @@ const HeroSlide = ({
   secondaryButtonText,
   Icon,
 }: HeroSlideProps) => {
+  const isMobile = useIsMobile();
+
   return (
     <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12 px-2 md:px-0">
       <div className="flex-1 animate-fade-in text-center md:text-left">
@@ -39,7 +42,10 @@ const HeroSlide = ({
         </div>
       </div>
       <div className="flex-1 flex justify-center animate-fade-in mt-8 md:mt-0">
-        <Icon className="w-48 h-48 md:w-64 md:h-64 text-primary" />
+        <Icon 
+          className="w-32 h-32 md:w-64 md:h-64 text-primary" 
+          size={isMobile ? 96 : 192} 
+        />
       </div>
     </div>
   );
