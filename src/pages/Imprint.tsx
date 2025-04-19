@@ -2,9 +2,9 @@
 import { Mail, Phone } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
-const ImprintSection = () => {
+const Imprint = () => {
   return (
-    <section id="imprint" className="py-20 bg-gray-50">
+    <div className="min-h-screen bg-gray-50 py-20">
       <div className="container mx-auto px-4">
         <h2 className="text-3xl md:text-4xl font-medium text-center mb-12">Impressum</h2>
         
@@ -70,8 +70,8 @@ const ImprintSection = () => {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 
-export default ImprintSection;
+export default Imprint;
