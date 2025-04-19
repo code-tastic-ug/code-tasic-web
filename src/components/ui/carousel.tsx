@@ -14,7 +14,7 @@ type CarouselPlugin = UseCarouselParameters[1]
 
 type CarouselProps = {
   opts?: CarouselOptions
-  plugins?: CarouselPlugin
+  plugins?: CarouselPlugin[]
   orientation?: "horizontal" | "vertical"
   setApi?: (api: CarouselApi) => void
 }
@@ -30,14 +30,12 @@ type CarouselContextProps = {
 
 const CarouselContext = React.createContext<CarouselContextProps | null>(null)
 
-function useCarousel() {
-  const context = React.useContext(CarouselContext)
-
-  if (!context) {
-    throw new Error("useCarousel must be used within a <Carousel />")
-  }
-
-  return context
+function useCarousel(options?: {
+  loop?: boolean,
+  plugins?: CarouselPlugin[]
+}) {
+  const opts: CarouselOptions = options?.loop ? { loop: true } : {}
+  return useEmblaCarousel(opts, options?.plugins)
 }
 
 const Carousel = React.forwardRef<
@@ -257,4 +255,5 @@ export {
   CarouselItem,
   CarouselPrevious,
   CarouselNext,
+  useCarousel
 }

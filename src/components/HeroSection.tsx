@@ -4,15 +4,16 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
+  useCarousel
 } from "@/components/ui/carousel";
-import { useEmblaCarousel } from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import HeroSlide from "./hero/HeroSlide";
 
 const HeroSection = () => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [
-    Autoplay({ delay: 5000, stopOnInteraction: false })
-  ]);
+  const [emblaRef, emblaApi] = useCarousel({ 
+    loop: true,
+    plugins: [Autoplay({ delay: 5000, stopOnInteraction: false })]
+  });
 
   return (
     <div className="min-h-screen flex items-center bg-gradient-to-b from-white to-gray-50 pt-16">
@@ -24,6 +25,7 @@ const HeroSection = () => {
             align: "center",
             loop: true,
           }}
+          plugins={[Autoplay({ delay: 5000, stopOnInteraction: false })]}
         >
           <CarouselContent>
             <CarouselItem>
