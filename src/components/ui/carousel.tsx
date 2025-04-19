@@ -1,3 +1,4 @@
+
 import * as React from "react"
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
@@ -30,12 +31,14 @@ type CarouselContextProps = {
 
 const CarouselContext = React.createContext<CarouselContextProps | null>(null)
 
-function useCarousel(options?: {
-  loop?: boolean,
-  plugins?: CarouselPlugin[]
-}) {
-  const opts: CarouselOptions = options?.loop ? { loop: true } : {}
-  return useEmblaCarousel(opts, options?.plugins)
+function useCarousel() {
+  const context = React.useContext(CarouselContext)
+
+  if (!context) {
+    throw new Error("useCarousel must be used within a <Carousel />")
+  }
+
+  return context
 }
 
 const Carousel = React.forwardRef<

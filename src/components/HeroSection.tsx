@@ -3,23 +3,16 @@ import { Computer, Code, LineChart } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
-  CarouselItem,
-  useCarousel
+  CarouselItem
 } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 import HeroSlide from "./hero/HeroSlide";
 
 const HeroSection = () => {
-  const [emblaRef, emblaApi] = useCarousel({ 
-    loop: true,
-    plugins: [Autoplay({ delay: 5000, stopOnInteraction: false })]
-  });
-
   return (
     <div className="min-h-screen flex items-center bg-gradient-to-b from-white to-gray-50 pt-16">
       <div className="container mx-auto px-4">
         <Carousel 
-          ref={emblaRef}
           className="w-full"
           opts={{
             align: "center",
