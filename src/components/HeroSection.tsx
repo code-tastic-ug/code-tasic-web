@@ -8,7 +8,7 @@ const HeroSection = () => {
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row items-center justify-between gap-12">
           <div className="flex-1 animate-fade-in">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-medium mb-6">
               State of the Art
               <span className="text-primary block mt-2">Software Solutions</span>
             </h1>
