@@ -1,4 +1,5 @@
 
+import React from "react";
 import { Computer, Code, LineChart } from "lucide-react";
 import {
   Carousel,
@@ -9,6 +10,11 @@ import Autoplay from "embla-carousel-autoplay";
 import HeroSlide from "./hero/HeroSlide";
 
 const HeroSection = () => {
+  // Create a ref for the autoplay plugin
+  const plugin = React.useRef(
+    Autoplay({ delay: 5000, stopOnInteraction: false })
+  );
+
   return (
     <div className="min-h-screen flex items-center bg-gradient-to-b from-white to-gray-50 pt-16">
       <div className="container mx-auto px-4">
@@ -18,7 +24,7 @@ const HeroSection = () => {
             align: "center",
             loop: true,
           }}
-          plugins={[Autoplay({ delay: 5000, stopOnInteraction: false })]}
+          plugins={[plugin.current]}
         >
           <CarouselContent>
             <CarouselItem>
