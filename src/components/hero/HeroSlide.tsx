@@ -20,26 +20,26 @@ const HeroSlide = ({
   Icon,
 }: HeroSlideProps) => {
   return (
-    <div className="flex flex-col md:flex-row items-center justify-between gap-12">
-      <div className="flex-1 animate-fade-in">
-        <h1 className="text-4xl md:text-6xl font-medium mb-6">
+    <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12 px-2 md:px-0">
+      <div className="flex-1 animate-fade-in text-center md:text-left">
+        <h1 className="text-3xl md:text-5xl lg:text-6xl font-medium mb-4 md:mb-6">
           {title}
           <span className="text-primary block mt-2">{highlightedTitle}</span>
         </h1>
-        <p className="text-gray-600 text-lg mb-8 max-w-xl">
+        <p className="text-gray-600 text-base md:text-lg mb-6 md:mb-8 max-w-xl mx-auto md:mx-0">
           {description}
         </p>
-        <div className="flex gap-4">
-          <Button className="bg-primary hover:bg-primary-dark text-white text-lg px-8 py-6">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+          <Button className="bg-primary hover:bg-primary-dark text-white text-base md:text-lg px-6 md:px-8 py-5 md:py-6 w-full sm:w-auto">
             {primaryButtonText}
           </Button>
-          <Button variant="outline" className="text-lg px-8 py-6">
+          <Button variant="outline" className="text-base md:text-lg px-6 md:px-8 py-5 md:py-6 w-full sm:w-auto">
             {secondaryButtonText}
           </Button>
         </div>
       </div>
-      <div className="flex-1 flex justify-center animate-fade-in">
-        <Icon className="w-64 h-64 text-primary" />
+      <div className="flex-1 flex justify-center animate-fade-in mt-8 md:mt-0">
+        <Icon className="w-48 h-48 md:w-64 md:h-64 text-primary" />
       </div>
     </div>
   );

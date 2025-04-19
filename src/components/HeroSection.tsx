@@ -12,7 +12,7 @@ import HeroSlide from "./hero/HeroSlide";
 
 const HeroSection = () => {
   const { t } = useTranslation();
-  const autoplayPlugin = React.useRef(
+  const autoplayRef = React.useRef(
     Autoplay({ delay: 5000, stopOnInteraction: false })
   );
 
@@ -25,10 +25,10 @@ const HeroSection = () => {
             align: "center",
             loop: true,
           }}
-          plugins={[autoplayPlugin.current]}
+          plugins={[autoplayRef.current]}
         >
-          <CarouselContent>
-            <CarouselItem>
+          <CarouselContent className="px-2 md:px-4">
+            <CarouselItem className="pl-0 md:pl-4">
               <HeroSlide
                 title={t('hero.slide1.title')}
                 highlightedTitle={t('hero.slide1.highlightedTitle')}
@@ -39,7 +39,7 @@ const HeroSection = () => {
               />
             </CarouselItem>
 
-            <CarouselItem>
+            <CarouselItem className="pl-0 md:pl-4">
               <HeroSlide
                 title={t('hero.slide2.title')}
                 highlightedTitle={t('hero.slide2.highlightedTitle')}
@@ -50,7 +50,7 @@ const HeroSection = () => {
               />
             </CarouselItem>
 
-            <CarouselItem>
+            <CarouselItem className="pl-0 md:pl-4">
               <HeroSlide
                 title={t('hero.slide3.title')}
                 highlightedTitle={t('hero.slide3.highlightedTitle')}
