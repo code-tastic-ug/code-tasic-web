@@ -12,7 +12,7 @@ import HeroSlide from "./hero/HeroSlide";
 
 const HeroSection = () => {
   const { t } = useTranslation();
-  const plugin = React.useRef(
+  const autoplayPlugin = React.useRef(
     Autoplay({ delay: 5000, stopOnInteraction: false })
   );
 
@@ -25,7 +25,7 @@ const HeroSection = () => {
             align: "center",
             loop: true,
           }}
-          plugins={[plugin.current]}
+          plugins={[autoplayPlugin.current]}
         >
           <CarouselContent>
             <CarouselItem>
