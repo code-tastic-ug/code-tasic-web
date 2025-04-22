@@ -8,6 +8,7 @@ import {
   CarouselItem
 } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
+import HeroSlide from "./hero/HeroSlide";
 
 const HeroSection = () => {
   const { t } = useTranslation();
