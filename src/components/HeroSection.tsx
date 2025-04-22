@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Computer, Code, LineChart } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -7,11 +8,12 @@ import {
   CarouselItem
 } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
-import HeroSlide from "./hero/HeroSlide";
 
 const HeroSection = () => {
   const { t } = useTranslation();
-  const plugin = Autoplay({ delay: 5000, stopOnInteraction: false });
+  const plugin = React.useRef(
+    Autoplay({ delay: 5000, stopOnInteraction: false })
+  );
 
   return (
     <div className="min-h-screen flex items-center bg-gradient-to-b from-white to-gray-50 pt-16">
@@ -22,7 +24,7 @@ const HeroSection = () => {
             align: "center",
             loop: true,
           }}
-          plugins={[plugin]}
+          plugins={[plugin.current]}
         >
           <CarouselContent className="px-2 md:px-4">
             <CarouselItem className="pl-0 md:pl-4">
