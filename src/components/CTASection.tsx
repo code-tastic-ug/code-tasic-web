@@ -26,6 +26,7 @@ const CTASection = () => {
             <Button 
               variant="outline" 
               className="border-2 border-white text-white bg-transparent hover:bg-white hover:text-primary text-lg px-8 py-6 rounded-full"
+              onClick={() => window.location.href = 'tel:+4915125940453'}
             >
               <Phone className="mr-2 h-5 w-5" />
               Gespräch vereinbaren

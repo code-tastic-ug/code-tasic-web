@@ -31,6 +31,8 @@
   },
   "services": {
     "title": "Unsere Dienstleistungen",
+    "sectionTitle": "Unsere <span>Dienstleistungen</span>",
+    "sectionDescription": "Von der Konzeption bis zur Bereitstellung bieten wir umfassende Softwareentwicklungs- und Beratungsdienstleistungen, die auf die Bedürfnisse Ihres Unternehmens zugeschnitten sind.",
     "webDev": {
       "title": "Webentwicklung",
       "description": "Maßgeschneiderte Webanwendungen mit modernsten Technologien"
@@ -38,6 +40,22 @@
     "consulting": {
       "title": "IT-Beratung",
       "description": "Professionelle Begleitung auf Ihrem digitalen Transformationsweg"
+    },
+    "mobileDev": {
+      "title": "Mobile Entwicklung",
+      "description": "Native und plattformübergreifende mobile Anwendungen, die Benutzer auf allen Geräten ansprechen"
+    },
+    "cloudSolutions": {
+      "title": "Cloud-Lösungen",
+      "description": "Skalierbare Cloud-Infrastruktur und Migrationsdienste für moderne Unternehmen"
+    },
+    "databaseDesign": {
+      "title": "Datenbankdesign",
+      "description": "Robuste Datenbankarchitektur und Optimierung für leistungsstarke Anwendungen"
+    },
+    "securitySolutions": {
+      "title": "Sicherheitslösungen",
+      "description": "Umfassende Sicherheitsaudits und Implementierung von Best Practices"
     }
   },
   "portfolio": {

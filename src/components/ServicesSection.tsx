@@ -2,11 +2,19 @@
 import { Code, Briefcase, Smartphone, Cloud, Database, Shield } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTranslation } from "react-i18next";
+import { LucideIcon } from "lucide-react";
+
+type ServiceItem = {
+  translationKey: string;
+  icon: LucideIcon;
+  color: string;
+  bgColor: string;
+};
 
 const ServicesSection = () => {
   const { t } = useTranslation();
 
-  const services = [
+  const services: ServiceItem[] = [
     {
       translationKey: "webDev",
       icon: Code,
@@ -20,29 +28,25 @@ const ServicesSection = () => {
       bgColor: "bg-purple-50"
     },
     {
-      title: "Mobile Development",
-      description: "Native and cross-platform mobile applications that engage users across all devices.",
+      translationKey: "mobileDev",
       icon: Smartphone,
       color: "text-green-500",
       bgColor: "bg-green-50"
     },
     {
-      title: "Cloud Solutions",
-      description: "Scalable cloud infrastructure and migration services for modern businesses.",
+      translationKey: "cloudSolutions",
       icon: Cloud,
       color: "text-cyan-500",
       bgColor: "bg-cyan-50"
     },
     {
-      title: "Database Design",
-      description: "Robust database architecture and optimization for high-performance applications.",
+      translationKey: "databaseDesign",
       icon: Database,
       color: "text-orange-500",
       bgColor: "bg-orange-50"
     },
     {
-      title: "Security Solutions",
-      description: "Comprehensive security audits and implementation of best practices.",
+      translationKey: "securitySolutions",
       icon: Shield,
       color: "text-red-500",
       bgColor: "bg-red-50"
@@ -53,11 +57,11 @@ const ServicesSection = () => {
     <section id="services" className="py-24 bg-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Our <span className="text-primary">Services</span>
+          <h2 className="text-4xl md:text-5xl font-bold mb-6" 
+              dangerouslySetInnerHTML={{ __html: t('services.sectionTitle') }}>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            From concept to deployment, we provide comprehensive software development and consulting services tailored to your business needs.
+            {t('services.sectionDescription')}
           </p>
         </div>
         
@@ -69,12 +73,12 @@ const ServicesSection = () => {
                   <service.icon className={`w-8 h-8 ${service.color}`} />
                 </div>
                 <CardTitle className="text-xl font-bold">
-                  {service.translationKey ? t(`services.${service.translationKey}.title`) : service.title}
+                  {t(`services.${service.translationKey}.title`)}
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600 leading-relaxed">
-                  {service.translationKey ? t(`services.${service.translationKey}.description`) : service.description}
+                  {t(`services.${service.translationKey}.description`)}
                 </p>
               </CardContent>
             </Card>

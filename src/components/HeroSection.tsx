@@ -3,6 +3,7 @@ import React from "react";
 import { Computer, Code, LineChart, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { scrollToElement } from "@/utils/scrollUtils";
 
 const HeroSection = () => {
   const { t } = useTranslation();
@@ -21,11 +22,18 @@ const HeroSection = () => {
               {t('hero.slide1.description')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button className="bg-primary hover:bg-primary-dark text-white text-lg px-8 py-6 rounded-full">
+              <Button 
+                className="bg-primary hover:bg-primary-dark text-white text-lg px-8 py-6 rounded-full"
+                onClick={() => scrollToElement('contact')}
+              >
                 {t('hero.slide1.primaryButton')}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
-              <Button variant="outline" className="text-lg px-8 py-6 rounded-full border-2">
+              <Button 
+                variant="outline" 
+                className="text-lg px-8 py-6 rounded-full border-2"
+                onClick={() => scrollToElement('contact')}
+              >
                 {t('hero.slide1.secondaryButton')}
               </Button>
             </div>

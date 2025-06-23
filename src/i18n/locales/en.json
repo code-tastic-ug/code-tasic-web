@@ -31,6 +31,8 @@
   },
   "services": {
     "title": "Our Services",
+    "sectionTitle": "Our <span>Services</span>",
+    "sectionDescription": "From concept to deployment, we provide comprehensive software development and consulting services tailored to your business needs.",
     "webDev": {
       "title": "Web Development",
       "description": "Custom web applications built with cutting-edge technologies"
@@ -38,6 +40,22 @@
     "consulting": {
       "title": "IT Consulting",
       "description": "Expert guidance for your digital transformation journey"
+    },
+    "mobileDev": {
+      "title": "Mobile Development",
+      "description": "Native and cross-platform mobile applications that engage users across all devices"
+    },
+    "cloudSolutions": {
+      "title": "Cloud Solutions",
+      "description": "Scalable cloud infrastructure and migration services for modern businesses"
+    },
+    "databaseDesign": {
+      "title": "Database Design",
+      "description": "Robust database architecture and optimization for high-performance applications"
+    },
+    "securitySolutions": {
+      "title": "Security Solutions",
+      "description": "Comprehensive security audits and implementation of best practices"
     }
   },
   "portfolio": {
