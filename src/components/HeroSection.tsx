@@ -1,67 +1,52 @@
 
 import React from "react";
-import { Computer, Code, LineChart } from "lucide-react";
+import { Computer, Code, LineChart, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem
-} from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
-import HeroSlide from "./hero/HeroSlide";
+import { Button } from "@/components/ui/button";
 
 const HeroSection = () => {
   const { t } = useTranslation();
-  const plugin = React.useRef(
-    Autoplay({ delay: 5000, stopOnInteraction: false })
-  );
 
   return (
-    <div className="min-h-screen flex items-center bg-gradient-to-b from-white to-gray-50 pt-16">
+    <div className="min-h-screen flex items-center bg-gradient-to-br from-white via-gray-50 to-green-50 pt-16">
       <div className="container mx-auto px-4">
-        <Carousel 
-          className="w-full"
-          opts={{
-            align: "center",
-            loop: true,
-          }}
-          plugins={[plugin.current]}
-        >
-          <CarouselContent className="px-2 md:px-4">
-            <CarouselItem className="pl-0 md:pl-4">
-              <HeroSlide
-                title={t('hero.slide1.title')}
-                highlightedTitle={t('hero.slide1.highlightedTitle')}
-                description={t('hero.slide1.description')}
-                primaryButtonText={t('hero.slide1.primaryButton')}
-                secondaryButtonText={t('hero.slide1.secondaryButton')}
-                Icon={Computer}
-              />
-            </CarouselItem>
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+              <span className="text-gray-900">Building the</span>
+              <br />
+              <span className="text-primary">Future of Software</span>
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+              We deliver cutting-edge software solutions and expert consulting services to transform your business and accelerate growth.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button className="bg-primary hover:bg-primary-dark text-white text-lg px-8 py-6 rounded-full">
+                Start Your Project
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+              <Button variant="outline" className="text-lg px-8 py-6 rounded-full border-2">
+                View Our Work
+              </Button>
+            </div>
+          </div>
 
-            <CarouselItem className="pl-0 md:pl-4">
-              <HeroSlide
-                title={t('hero.slide2.title')}
-                highlightedTitle={t('hero.slide2.highlightedTitle')}
-                description={t('hero.slide2.description')}
-                primaryButtonText={t('hero.slide2.primaryButton')}
-                secondaryButtonText={t('hero.slide2.secondaryButton')}
-                Icon={Code}
-              />
-            </CarouselItem>
-
-            <CarouselItem className="pl-0 md:pl-4">
-              <HeroSlide
-                title={t('hero.slide3.title')}
-                highlightedTitle={t('hero.slide3.highlightedTitle')}
-                description={t('hero.slide3.description')}
-                primaryButtonText={t('hero.slide3.primaryButton')}
-                secondaryButtonText={t('hero.slide3.secondaryButton')}
-                Icon={LineChart}
-              />
-            </CarouselItem>
-          </CarouselContent>
-        </Carousel>
+          {/* Stats Section */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
+            <div className="text-center">
+              <div className="text-4xl font-bold text-primary mb-2">50+</div>
+              <div className="text-gray-600">Projects Delivered</div>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl font-bold text-primary mb-2">99%</div>
+              <div className="text-gray-600">Client Satisfaction</div>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl font-bold text-primary mb-2">24/7</div>
+              <div className="text-gray-600">Support Available</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
