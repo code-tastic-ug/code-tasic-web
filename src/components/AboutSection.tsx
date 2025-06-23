@@ -5,18 +5,18 @@ const AboutSection = () => {
   const features = [
     {
       icon: Users,
-      title: "Expert Team",
-      description: "Skilled developers and consultants with years of industry experience"
+      title: "Expertenteam",
+      description: "Erfahrene Entwickler und Berater mit jahrelanger Branchenerfahrung"
     },
     {
       icon: Target,
-      title: "Results-Driven",
-      description: "Focused on delivering measurable outcomes and business value"
+      title: "Ergebnisorientiert", 
+      description: "Fokussiert auf messbare Ergebnisse und Unternehmenswert"
     },
     {
       icon: Zap,
-      title: "Agile Approach",
-      description: "Fast, iterative development process with continuous client collaboration"
+      title: "Agiler Ansatz",
+      description: "Schneller, iterativer Entwicklungsprozess mit kontinuierlicher Zusammenarbeit"
     }
   ];
 
@@ -26,18 +26,18 @@ const AboutSection = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Why Choose <span className="text-primary">Code Tasic</span>?
+              Warum <span className="text-primary">Code Tastic</span> wählen?
             </h2>
             <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-              We're not just developers - we're your technology partners. Our team combines technical expertise with business acumen to deliver solutions that drive real results.
+              Wir sind nicht nur Entwickler - wir sind Ihre Technologie-Partner. Unser Team verbindet technische Expertise mit Geschäftssinn, um Lösungen zu liefern, die echte Ergebnisse erzielen.
             </p>
             
             <div className="space-y-4 mb-8">
               {[
-                "Custom software development tailored to your needs",
-                "End-to-end project management and support",
-                "Modern technology stack and best practices",
-                "Transparent communication and regular updates"
+                "Maßgeschneiderte Softwareentwicklung nach Ihren Bedürfnissen",
+                "Vollständiges Projektmanagement und Support",
+                "Moderne Technologien und bewährte Praktiken", 
+                "Transparente Kommunikation und regelmäßige Updates"
               ].map((item, index) => (
                 <div key={index} className="flex items-start gap-3">
                   <CheckCircle className="w-6 h-6 text-primary mt-0.5 flex-shrink-0" />

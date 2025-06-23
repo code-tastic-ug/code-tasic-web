@@ -8,10 +8,10 @@ const CTASection = () => {
       <div className="container mx-auto px-4">
         <div className="text-center text-white">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Ready to Start Your Project?
+            Bereit, Ihr Projekt zu starten?
           </h2>
           <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-            Let's discuss how we can help transform your ideas into powerful software solutions.
+            Lassen Sie uns besprechen, wie wir Ihnen helfen können, Ihre Ideen in leistungsstarke Software-Lösungen zu verwandeln.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
@@ -20,7 +20,7 @@ const CTASection = () => {
               onClick={() => window.location.href = 'mailto:florian@codetastic.de'}
             >
               <Mail className="mr-2 h-5 w-5" />
-              Get Started Today
+              Heute starten
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
             <Button 
@@ -28,22 +28,22 @@ const CTASection = () => {
               className="border-white text-white hover:bg-white hover:text-primary text-lg px-8 py-6 rounded-full"
             >
               <Phone className="mr-2 h-5 w-5" />
-              Schedule a Call
+              Gespräch vereinbaren
             </Button>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             <div className="text-center">
-              <div className="text-3xl font-bold mb-2">Free</div>
-              <div className="opacity-90">Initial Consultation</div>
+              <div className="text-3xl font-bold mb-2">Kostenlos</div>
+              <div className="opacity-90">Erstberatung</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold mb-2">48hrs</div>
-              <div className="opacity-90">Response Time</div>
+              <div className="text-3xl font-bold mb-2">48h</div>
+              <div className="opacity-90">Antwortzeit</div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-bold mb-2">100%</div>
-              <div className="opacity-90">Satisfaction Guarantee</div>
+              <div className="opacity-90">Zufriedenheitsgarantie</div>
             </div>
           </div>
         </div>
