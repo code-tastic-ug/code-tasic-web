@@ -7,12 +7,16 @@
     "getStarted": "Loslegen"
   },
   "hero": {
+    "profile": {
+      "imageAlt": "Martina - Frontend-Entwicklerin",
+      "introduction": "Hallo, ich bin Martina, Web-Entwicklerin und Ihre persönliche Ansprechpartnerin bei der Codetastic GmbH. Ich setze Projekte technisch um und gestalte die Benutzeroberfläche, damit Ihre Website modern, übersichtlich und nutzerfreundlich wird."
+    },
     "slide1": {
       "title": "Modernste",
       "highlightedTitle": "Softwarelösungen",
       "description": "Wir entwickeln außergewöhnliche Webanwendungen und bieten Experten-Beratung zur Transformation Ihrer digitalen Präsenz.",
       "primaryButton": "Projekt starten",
-      "secondaryButton": "Mehr erfahren"
+      "secondaryButton": "Unser Portfolio"
     },
     "slide2": {
       "title": "Moderne Entwicklung",
@@ -27,6 +31,84 @@
       "description": "Transformieren Sie Ihr Unternehmen mit intelligenter Analytik und datengesteuerten Entscheidungen.",
       "primaryButton": "Analytik",
       "secondaryButton": "Fallstudien"
+    },
+    "stats": {
+      "projects": {
+        "value": "50+",
+        "label": "Projekte Abgeschlossen"
+      },
+      "satisfaction": {
+        "value": "99%",
+        "label": "Kundenzufriedenheit"
+      },
+      "support": {
+        "value": "24/7",
+        "label": "Support Verfügbar"
+      }
+    }
+  },
+  "about": {
+    "title": "Warum <span class=\"text-primary\">Code Tastic</span> wählen?",
+    "description": "Wir sind nicht nur Entwickler - wir sind Ihre Technologie-Partner. Unser Team verbindet technische Expertise mit Geschäftssinn, um Lösungen zu liefern, die echte Ergebnisse erzielen.",
+    "benefits": {
+      "customDevelopment": "Maßgeschneiderte Softwareentwicklung nach Ihren Bedürfnissen",
+      "projectManagement": "Vollständiges Projektmanagement und Support",
+      "modernTech": "Moderne Technologien und bewährte Praktiken",
+      "communication": "Transparente Kommunikation und regelmäßige Updates"
+    },
+    "features": {
+      "expertTeam": "Expertenteam",
+      "expertTeamDesc": "Erfahrene Entwickler und Berater mit jahrelanger Branchenerfahrung",
+      "resultOriented": "Ergebnisorientiert",
+      "resultOrientedDesc": "Fokussiert auf messbare Ergebnisse und Unternehmenswert",
+      "agileApproach": "Agiler Ansatz",
+      "agileApproachDesc": "Schneller, iterativer Entwicklungsprozess mit kontinuierlicher Zusammenarbeit"
+    }
+  },
+  "cta": {
+    "title": "Bereit, Ihr Projekt zu starten?",
+    "description": "Lassen Sie uns besprechen, wie wir Ihnen helfen können, Ihre Ideen in leistungsstarke Software-Lösungen zu verwandeln.",
+    "buttons": {
+      "startToday": "Heute starten",
+      "scheduleCall": "Gespräch vereinbaren"
+    },
+    "features": {
+      "consultation": {
+        "value": "Kostenlos",
+        "label": "Erstberatung"
+      },
+      "response": {
+        "value": "48h",
+        "label": "Antwortzeit"
+      },
+      "guarantee": {
+        "value": "100%",
+        "label": "Zufriedenheitsgarantie"
+      }
+    }
+  },
+  "contactForm": {
+    "title": "Termin vereinbaren",
+    "fields": {
+      "name": "Name",
+      "email": "E-Mail",
+      "phone": "Telefonnummer",
+      "date": "Datum",
+      "time": "Uhrzeit"
+    },
+    "placeholders": {
+      "name": "Ihr vollständiger Name",
+      "email": "ihre.email@beispiel.de",
+      "phone": "+49 123 456789"
+    },
+    "buttons": {
+      "cancel": "Abbrechen",
+      "submit": "Termin anfragen",
+      "submitting": "Wird gesendet..."
+    },
+    "success": {
+      "title": "Vielen Dank!",
+      "message": "Wir werden uns in Kürze bei Ihnen melden."
     }
   },
   "services": {
@@ -60,21 +142,36 @@
   },
   "portfolio": {
     "title": "Unser Portfolio",
+    "description": "Entdecken Sie unsere neuesten Projekte mit innovativen Lösungen und modernsten Technologien",
+    "viewDetails": "Details anzeigen →",
+    "cta": {
+      "description": "Haben Sie ein Projekt, das wir gemeinsam umsetzen können? Kontaktieren Sie uns. Ich freue mich auf den Austausch!",
+      "button": "Projekt starten"
+    },
     "projects": {
-      "ecommerce": {
+      "sporttotal": {
         "title": "Sporttotal.tv",
-        "description": "Whitelabel Streaming Plattform",
-        "tech": "React, Next.js, Redis, Rails"
+        "description": "Whitelabel Streaming Plattform"
       },
-      "healthcare": {
-        "title": "Trakster - Fleetmanagement",
-        "description": "Fahrzeugverwaltungssystem",
-        "tech": "TypeScript, React, Python"
+      "taleio": {
+        "title": "Taleio",
+        "description": "Plattform für personalisierte, KI-generierte Hörgeschichten für Kinder"
       },
-      "finance": {
+      "zattoo": {
         "title": "Zattoo",
-        "description": "B2B Self-Service Streaming Plattform",
-        "tech": "React, Rails"
+        "description": "B2B Self-Service Streaming Plattform"
+      },
+      "iti": {
+        "title": "ITI Solutions",
+        "description": "Umsetzung eines digitalen Medienarchivs mit eigenem Content Management System"
+      },
+      "pianorooms": {
+        "title": "Piano Rooms",
+        "description": "Digitale Plattform für Musikräume und Buchungen"
+      },
+      "placeholder": {
+        "title": "Neues Projekt",
+        "description": "Hier könnte bald Ihr Logo stehen"
       }
     }
   },

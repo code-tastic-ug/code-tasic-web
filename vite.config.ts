@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => ({
     host: "::",
     port: 8082,
   },
-  base: "/code-tastic-glow-web/", // ← This must match your repo name
+  base: mode === "development" ? "/" : "/code-tastic-glow-web/", // ← This must match your repo name
   plugins: [react(), mode === "development" && componentTagger()].filter(
     Boolean
   ),
