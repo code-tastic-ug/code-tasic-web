@@ -31,7 +31,6 @@ const HeroSection = () => {
 
               {/* Decorative Elements */}
               <div className="absolute top-10 right-10 w-4 h-4 bg-primary rounded-full animate-pulse"></div>
-              <div className="absolute bottom-20 left-10 w-6 h-6 bg-yellow-400 rounded-full animate-bounce"></div>
               <div className="absolute top-1/3 right-0 w-3 h-3 bg-primary-light rounded-full"></div>
             </div>
 

@@ -88,27 +88,38 @@
     }
   },
   "contactForm": {
-    "title": "Termin vereinbaren",
+    "title": "Kontakt aufnehmen",
+    "description": "Kontaktieren Sie uns für Ihr nächstes Projekt",
     "fields": {
       "name": "Name",
       "email": "E-Mail",
       "phone": "Telefonnummer",
+      "subject": "Betreff",
+      "message": "Nachricht",
       "date": "Datum",
       "time": "Uhrzeit"
     },
     "placeholders": {
       "name": "Ihr vollständiger Name",
       "email": "ihre.email@beispiel.de",
-      "phone": "+49 123 456789"
+      "phone": "+49 123 456789",
+      "subject": "Worum geht es in Ihrem Projekt?",
+      "message": "Erzählen Sie uns von Ihren Projektanforderungen..."
     },
     "buttons": {
       "cancel": "Abbrechen",
-      "submit": "Termin anfragen",
+      "submit": "Nachricht senden",
       "submitting": "Wird gesendet..."
     },
     "success": {
       "title": "Vielen Dank!",
-      "message": "Wir werden uns in Kürze bei Ihnen melden."
+      "message": "Wir werden uns innerhalb von 48 Stunden bei Ihnen melden."
+    },
+    "validation": {
+      "nameMin": "Name muss mindestens 2 Zeichen lang sein",
+      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+      "subjectMin": "Betreff muss mindestens 5 Zeichen lang sein",
+      "messageMin": "Nachricht muss mindestens 10 Zeichen lang sein"
     }
   },
   "services": {

@@ -89,17 +89,20 @@
   },
   "contactForm": {
     "title": "Schedule a Meeting",
+    "description": "Get in touch with us for your next project",
     "fields": {
       "name": "Name",
       "email": "Email",
       "phone": "Phone Number",
-      "date": "Date",
-      "time": "Time"
+      "subject": "Subject",
+      "message": "Message"
     },
     "placeholders": {
       "name": "Your full name",
       "email": "your.email@example.com",
-      "phone": "+49 123 456789"
+      "phone": "+49 123 456789",
+      "subject": "What is your project about?",
+      "message": "Tell us about your project requirements..."
     },
     "buttons": {
       "cancel": "Cancel",
@@ -109,6 +112,12 @@
     "success": {
       "title": "Thank you!",
       "message": "We will get in touch with you shortly."
+    },
+    "validation": {
+      "nameMin": "Name must be at least 2 characters",
+      "emailInvalid": "Please enter a valid email address",
+      "subjectMin": "Subject must be at least 5 characters",
+      "messageMin": "Message must be at least 10 characters"
     }
   },
   "services": {
