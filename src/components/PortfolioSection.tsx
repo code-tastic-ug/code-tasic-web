@@ -1,5 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { scrollToElement } from "@/utils/scrollUtils";
 
 const PortfolioSection = () => {
   const { t } = useTranslation();
@@ -15,11 +16,11 @@ const PortfolioSection = () => {
 
   // Mock screenshot data - replace with actual screenshots
   const projectImages = [
-    "public/sporttotal.png",
-    "public/taleio.png",
-    "public/zattoo.svg",
-    "public/iti.svg",
-    "public/piano-rooms.png",
+    "/sporttotal.png",
+    "/taleio.png",
+    "/zattoo.svg",
+    "/iti.svg",
+    "/piano-rooms.png",
     "https://via.placeholder.com/400x400?text=Coming+Soon",
   ];
 
@@ -168,11 +169,12 @@ const PortfolioSection = () => {
         {/* Call to Action */}
         <div className="text-center mt-16">
           <p className="text-gray-600 mb-6">{t("portfolio.cta.description")}</p>
-          <a href="mailto:martina@codetastic.io">
-            <button className="px-8 py-3 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full hover:shadow-lg transform hover:scale-105 transition-all duration-300 hover:from-primary-dark hover:to-primary">
-              {t("portfolio.cta.button")}
-            </button>
-          </a>
+          <button 
+            onClick={() => scrollToElement("contact")}
+            className="px-8 py-3 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold rounded-full hover:shadow-lg transform hover:scale-105 transition-all duration-300 hover:from-primary-dark hover:to-primary"
+          >
+            {t("portfolio.cta.button")}
+          </button>
         </div>
       </div>
     </section>

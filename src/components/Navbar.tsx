@@ -1,6 +1,7 @@
 
 import { Button } from "@/components/ui/button";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -9,20 +10,19 @@ import { scrollToElement } from "@/utils/scrollUtils";
 
 const Navbar = () => {
   const { t } = useTranslation();
-  const location = useLocation();
-  const navigate = useNavigate();
+  const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleNavigation = (sectionId: string) => {
     // Close mobile menu when navigating
     setIsMobileMenuOpen(false);
     
-    if (location.pathname === '/') {
+    if (router.pathname === '/') {
       // Already on homepage, just scroll
       scrollToElement(sectionId);
     } else {
       // Navigate to homepage first, then scroll
-      navigate('/');
+      router.push('/');
       // Use setTimeout to ensure the page has loaded before scrolling
       setTimeout(() => {
         scrollToElement(sectionId);
@@ -38,7 +38,7 @@ const Navbar = () => {
     <nav className="fixed w-full bg-white/80 backdrop-blur-sm z-50 shadow-sm">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          <Link to="/" className="text-xl font-medium text-primary">
+          <Link href="/" className="text-xl font-medium text-primary">
             <img
               src="/logo.jpg"
               alt="Logo"
@@ -66,7 +66,7 @@ const Navbar = () => {
               {t("nav.contact")}
             </button>
             <Link
-              to="/imprint"
+              href="/imprint"
               className="hover:text-primary transition-colors"
             >
               {t("nav.imprint")}
@@ -117,7 +117,7 @@ const Navbar = () => {
                   {t("nav.contact")}
                 </button>
                 <Link
-                  to="/imprint"
+                  href="/imprint"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="text-left py-3 px-4 rounded-lg hover:bg-gray-100 hover:text-primary transition-colors"
                 >
