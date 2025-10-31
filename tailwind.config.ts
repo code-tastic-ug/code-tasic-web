@@ -26,13 +26,27 @@ export default {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: {
-          DEFAULT: "#62cd92",
+          DEFAULT: "#62CD92", // Buttons, aktive States, Markenfarbe
           light: "#8ddab0",
           dark: "#4ea775",
         },
         secondary: {
           DEFAULT: "#2d3748",
           foreground: "#ffffff",
+        },
+        // Brand Color Palette
+        brand: {
+          primary: "#62CD92", // Buttons, aktive States, Markenfarbe
+          headline: "#0F172A", // Headlines, starke Kontraste
+          accent: {
+            purple: "#7C3AED", // feine Akzente (Icons, Linien, Hover)
+            yellow: "#F9E99F", // feine Akzente (Icons, Linien, Hover)
+          },
+          background: {
+            light: "#F8FAFC", // Backgrounds
+            white: "#FFFFFF", // Backgrounds
+          },
+          text: "#64748B", // Fließtext
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",

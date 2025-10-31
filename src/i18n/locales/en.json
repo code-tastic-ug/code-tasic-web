@@ -7,12 +7,16 @@
     "getStarted": "Get Started"
   },
   "hero": {
+    "profile": {
+      "imageAlt": "Martina - Frontend Developer",
+      "introduction": "Hello, I'm Martina, Web Developer at Codetastic GmbH. I implement projects technically and design user interfaces to make your website modern, clear and user-friendly."
+    },
     "slide1": {
       "title": "State of the Art",
       "highlightedTitle": "Software Solutions",
       "description": "We craft exceptional web applications and provide expert consulting services to transform your digital presence.",
       "primaryButton": "Start Project",
-      "secondaryButton": "Learn More"
+      "secondaryButton": "See Portfolio"
     },
     "slide2": {
       "title": "Modern Development",
@@ -27,6 +31,84 @@
       "description": "Transform your business with intelligent analytics and data-driven decision making.",
       "primaryButton": "Analytics",
       "secondaryButton": "Case Studies"
+    },
+    "stats": {
+      "projects": {
+        "value": "50+",
+        "label": "Projects Completed"
+      },
+      "satisfaction": {
+        "value": "99%",
+        "label": "Client Satisfaction"
+      },
+      "support": {
+        "value": "24/7",
+        "label": "Support Available"
+      }
+    }
+  },
+  "about": {
+    "title": "Why Choose <span class=\"text-primary\">Code Tastic</span>?",
+    "description": "We're not just developers - we're your technology partners. Our team combines technical expertise with business acumen to deliver solutions that achieve real results.",
+    "benefits": {
+      "customDevelopment": "Custom software development tailored to your needs",
+      "projectManagement": "Complete project management and support",
+      "modernTech": "Modern technologies and proven best practices",
+      "communication": "Transparent communication and regular updates"
+    },
+    "features": {
+      "expertTeam": "Expert Team",
+      "expertTeamDesc": "Experienced developers and consultants with years of industry experience",
+      "resultOriented": "Result-Oriented",
+      "resultOrientedDesc": "Focused on measurable results and business value",
+      "agileApproach": "Agile Approach",
+      "agileApproachDesc": "Fast, iterative development process with continuous collaboration"
+    }
+  },
+  "cta": {
+    "title": "Ready to Start Your Project?",
+    "description": "Let's discuss how we can help you transform your ideas into powerful software solutions.",
+    "buttons": {
+      "startToday": "Start Today",
+      "scheduleCall": "Schedule Call"
+    },
+    "features": {
+      "consultation": {
+        "value": "Free",
+        "label": "Initial Consultation"
+      },
+      "response": {
+        "value": "48h",
+        "label": "Response Time"
+      },
+      "guarantee": {
+        "value": "100%",
+        "label": "Satisfaction Guarantee"
+      }
+    }
+  },
+  "contactForm": {
+    "title": "Schedule a Meeting",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "date": "Date",
+      "time": "Time"
+    },
+    "placeholders": {
+      "name": "Your full name",
+      "email": "your.email@example.com",
+      "phone": "+49 123 456789"
+    },
+    "buttons": {
+      "cancel": "Cancel",
+      "submit": "Request Meeting",
+      "submitting": "Submitting..."
+    },
+    "success": {
+      "title": "Thank you!",
+      "message": "We will get in touch with you shortly."
     }
   },
   "services": {
@@ -59,22 +141,37 @@
     }
   },
   "portfolio": {
-    "title": "Unser Portfolio",
+    "title": "Our Portfolio",
+    "description": "Discover our latest projects showcasing innovative solutions and cutting-edge technologies",
+    "viewDetails": "View Details →",
+    "cta": {
+      "description": "Interested in working with us on your next project?",
+      "button": "Start Your Project"
+    },
     "projects": {
-      "ecommerce": {
+      "sporttotal": {
         "title": "Sporttotal.tv",
-        "description": "Whitelabel Streaming Plattform",
-        "tech": "React, Next.js, Redis, Rails"
+        "description": "Whitelabel Streaming Platform"
       },
-      "healthcare": {
-        "title": "Trakster - Fleetmanagement",
-        "description": "Fahrzeugverwaltungssystem",
-        "tech": "TypeScript, React, Python"
+      "taleio": {
+        "title": "Taleio",
+        "description": "Personalized Audio Stories for Children"
       },
-      "finance": {
+      "zattoo": {
         "title": "Zattoo",
-        "description": "B2B Self-Service Streaming Plattform",
-        "tech": "React, Rails"
+        "description": "B2B Self-Service Streaming Platform"
+      },
+      "iti": {
+        "title": "ITI Solutions",
+        "description": "Digital Media Archive Implementation with own Content Management System"
+      },
+      "pianorooms": {
+        "title": "Piano Rooms",
+        "description": "Digital Platform for Music Room Bookings"
+      },
+      "placeholder": {
+        "title": "New Project",
+        "description": "Your logo next"
       }
     }
   },
