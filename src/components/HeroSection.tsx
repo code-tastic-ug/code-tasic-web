@@ -8,7 +8,7 @@ const HeroSection = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen flex items-center bg-gradient-to-br from-white via-gray-50 to-green-50 pt-16 relative overflow-hidden">
+    <div className="min-h-screen flex items-center bg-gradient-to-br from-white via-gray-50 to-green-50 pt-24 lg:pt-16 relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 items-center min-h-[75vh]">
