@@ -1,0 +1,15 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "framework": "nextjs",
+  "functions": {
+    "pages/api/contact.ts": {
+      "maxDuration": 10
+    }
+  },
+  "env": {
+    "SENDGRID_API_KEY": "@sendgrid_api_key",
+    "FROM_EMAIL": "@from_email",
+    "TO_EMAIL": "@to_email"
+  }
+}

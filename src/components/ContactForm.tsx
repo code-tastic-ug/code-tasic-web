@@ -11,13 +11,14 @@ import { Mail, Phone, User, MessageSquare, Send, Loader2 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 // Remove the utility import since we'll use the API route
 
-const createContactFormSchema = (t: (key: string) => string) => z.object({
-  name: z.string().min(2, t("contactForm.validation.nameMin")),
-  email: z.string().email(t("contactForm.validation.emailInvalid")),
-  phone: z.string().optional(),
-  subject: z.string().min(5, t("contactForm.validation.subjectMin")),
-  message: z.string().min(10, t("contactForm.validation.messageMin")),
-});
+const createContactFormSchema = (t: (key: string) => string) =>
+  z.object({
+    name: z.string().min(2, t("contactForm.validation.nameMin")),
+    email: z.string().email(t("contactForm.validation.emailInvalid")),
+    phone: z.string().optional(),
+    subject: z.string().min(5, t("contactForm.validation.subjectMin")),
+    message: z.string().min(10, t("contactForm.validation.messageMin")),
+  });
 
 type ContactFormData = {
   name: string;
@@ -37,7 +38,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const contactFormSchema = createContactFormSchema(t);
-  
+
   const {
     register,
     handleSubmit,
@@ -49,19 +50,19 @@ const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
 
   const onSubmit = async (data: ContactFormData) => {
     setIsSubmitting(true);
-    
+
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
+      const response = await fetch("/api/contact", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(data),
       });
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.error || 'Failed to send message');
+        throw new Error(errorData.error || "Failed to send message");
       }
 
       toast({
@@ -72,10 +73,11 @@ const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
       reset();
       onClose?.();
     } catch (error) {
-      console.error('Contact form error:', error);
+      console.error("Contact form error:", error);
       toast({
         title: "Error",
-        description: "Failed to send message. Please try again or contact us directly at martina@codetastic.io",
+        description:
+          "Failed to send message. Please try again or contact us directly at martina@codetastic.io",
         variant: "destructive",
       });
     } finally {
@@ -84,19 +86,20 @@ const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
   };
 
   return (
-    <div className="max-w-md mx-auto p-6 bg-white rounded-lg shadow-lg">
+    <div className="max-w-md mx-auto bg-white rounded-lg">
       <div className="text-center mb-6">
         <h3 className="text-2xl font-bold text-gray-900 mb-2">
           {t("contactForm.title")}
         </h3>
-        <p className="text-gray-600">
-          {t("contactForm.description")}
-        </p>
+        <p className="text-gray-600">{t("contactForm.description")}</p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <Label htmlFor="name" className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+          <Label
+            htmlFor="name"
+            className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2"
+          >
             <User className="h-4 w-4" />
             {t("contactForm.fields.name")}
           </Label>
@@ -112,7 +115,10 @@ const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
         </div>
 
         <div>
-          <Label htmlFor="email" className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+          <Label
+            htmlFor="email"
+            className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2"
+          >
             <Mail className="h-4 w-4" />
             {t("contactForm.fields.email")}
           </Label>
@@ -129,7 +135,10 @@ const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
         </div>
 
         <div>
-          <Label htmlFor="phone" className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+          <Label
+            htmlFor="phone"
+            className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2"
+          >
             <Phone className="h-4 w-4" />
             {t("contactForm.fields.phone")} (Optional)
           </Label>
@@ -142,7 +151,10 @@ const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
         </div>
 
         <div>
-          <Label htmlFor="subject" className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+          <Label
+            htmlFor="subject"
+            className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2"
+          >
             <MessageSquare className="h-4 w-4" />
             {t("contactForm.fields.subject")}
           </Label>
@@ -153,12 +165,17 @@ const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
             className={errors.subject ? "border-red-500" : ""}
           />
           {errors.subject && (
-            <p className="text-red-500 text-sm mt-1">{errors.subject.message}</p>
+            <p className="text-red-500 text-sm mt-1">
+              {errors.subject.message}
+            </p>
           )}
         </div>
 
         <div>
-          <Label htmlFor="message" className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+          <Label
+            htmlFor="message"
+            className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2"
+          >
             <MessageSquare className="h-4 w-4" />
             {t("contactForm.fields.message")}
           </Label>
@@ -170,7 +187,9 @@ const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
             className={errors.message ? "border-red-500" : ""}
           />
           {errors.message && (
-            <p className="text-red-500 text-sm mt-1">{errors.message.message}</p>
+            <p className="text-red-500 text-sm mt-1">
+              {errors.message.message}
+            </p>
           )}
         </div>
 
