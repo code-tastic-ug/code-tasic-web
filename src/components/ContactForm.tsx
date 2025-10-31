@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useTranslation } from "react-i18next";
+import i18n from "@/i18n";
 import { Mail, Phone, User, MessageSquare, Send, Loader2 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 // Remove the utility import since we'll use the API route
@@ -52,12 +53,18 @@ const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
     setIsSubmitting(true);
 
     try {
+      // Add current language to the form data
+      const formDataWithLanguage = {
+        ...data,
+        language: i18n.language || 'de'
+      };
+
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(formDataWithLanguage),
       });
 
       if (!response.ok) {
