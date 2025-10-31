@@ -1,12 +1,45 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import sgMail from "@sendgrid/mail";
 
+// Email translations
+const translations = {
+  en: {
+    autoReply: {
+      subject: "Thank you for contacting Codetastic!",
+      title: "Thank you for your message!",
+      greeting: "Dear",
+      body: 'Thank you for reaching out to us. We have received your message about "{subject}" and will get back to you within 48 hours.',
+      summaryTitle: "Your Message Summary",
+      subjectLabel: "Subject:",
+      messageLabel: "Message:",
+      footer:
+        "In the meantime, feel free to explore our website to learn more about our services.",
+      signature: "Best regards,<br>Martina<br>Codetastic GmbH",
+    },
+  },
+  de: {
+    autoReply: {
+      subject: "Vielen Dank für Ihre Nachricht!",
+      title: "Vielen Dank für Ihre Nachricht!",
+      greeting: "Liebe/r",
+      body: 'Vielen Dank, dass Sie sich an uns gewandt haben. Wir haben Ihre Nachricht zum Thema "{subject}" erhalten und werden uns innerhalb von 48 Stunden bei Ihnen melden.',
+      summaryTitle: "Zusammenfassung Ihrer Nachricht",
+      subjectLabel: "Betreff:",
+      messageLabel: "Nachricht:",
+      footer:
+        "In der Zwischenzeit können Sie gerne unsere Website erkunden, um mehr über unsere Dienstleistungen zu erfahren.",
+      signature: "Mit freundlichen Grüßen,<br>Martina<br>Codetastic GmbH",
+    },
+  },
+};
+
 interface ContactFormData {
   name: string;
   email: string;
   phone?: string;
   subject: string;
   message: string;
+  language?: string;
 }
 
 type ResponseData = {
@@ -104,6 +137,10 @@ export default async function handler(
       `,
     };
 
+    // Get translations based on language (default to German for German users)
+    const lang = data.language === "en" ? "en" : "de";
+    const t = translations[lang].autoReply;
+
     // Prepare auto-reply email to user
     const autoReplyEmail = {
       to: {
@@ -112,29 +149,29 @@ export default async function handler(
       },
       from: {
         email: FROM_EMAIL,
-        name: "Martina from Codetastic",
+        name: "Martina von Codetastic",
       },
-      subject: "Thank you for contacting Codetastic!",
+      subject: t.subject,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #007bff;">Thank you for your message!</h2>
+          <h2 style="color: #007bff;">${t.title}</h2>
 
-          <p>Dear ${data.name},</p>
+          <p>${t.greeting} ${data.name},</p>
 
-          <p>Thank you for reaching out to us. We have received your message about "${data.subject}" and will get back to you within 48 hours.</p>
+          <p>${t.body.replace("{subject}", data.subject)}</p>
 
           <div style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;">
-            <h3 style="color: #007bff; margin-top: 0;">Your Message Summary</h3>
-            <p><strong>Subject:</strong> ${data.subject}</p>
-            <p><strong>Message:</strong></p>
-            <p style="font-style: italic; white-space: pre-wrap;">${data.message}</p>
+            <h3 style="color: #007bff; margin-top: 0;">${t.summaryTitle}</h3>
+            <p><strong>${t.subjectLabel}</strong> ${data.subject}</p>
+            <p><strong>${t.messageLabel}</strong></p>
+            <p style="font-style: italic; white-space: pre-wrap;">${
+              data.message
+            }</p>
           </div>
 
-          <p>In the meantime, feel free to explore our <a href="https://codetastic.io" style="color: #007bff;">website</a> to learn more about our services.</p>
+          <p>${t.footer}</p>
 
-          <p>Best regards,<br>
-          Martina<br>
-          Codetastic GmbH<br>
+          <p>${t.signature}<br>
           <a href="mailto:martina@codetastic.io" style="color: #007bff;">martina@codetastic.io</a></p>
         </div>
       `,
