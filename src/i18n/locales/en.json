@@ -184,6 +184,27 @@
       }
     }
   },
+  "showcase": {
+    "title": "Responsive Design Excellence",
+    "description": "Experience seamless user interfaces that adapt perfectly to any device - from desktop to tablet to mobile.",
+    "mockup": {
+      "alt": "Responsive design mockup showing desktop, tablet and mobile views"
+    },
+    "features": {
+      "responsive": {
+        "title": "Fully Responsive",
+        "description": "Optimized for all screen sizes and devices"
+      },
+      "mobile": {
+        "title": "Mobile First",
+        "description": "Designed with mobile users as the priority"
+      },
+      "performance": {
+        "title": "High Performance",
+        "description": "Fast loading times and smooth interactions"
+      }
+    }
+  },
   "contact": {
     "title": "Ready to Transform Your Business?",
     "description": "Let's discuss how we can help you achieve your digital goals with our expertise in software development and consulting.",
