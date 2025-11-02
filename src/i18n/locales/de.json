@@ -186,6 +186,27 @@
       }
     }
   },
+  "showcase": {
+    "title": "Exzellentes Responsive Design",
+    "description": "Erleben Sie nahtlose Benutzeroberflächen, die sich perfekt an jedes Gerät anpassen - von Desktop über Tablet bis hin zu Mobilgeräten.",
+    "mockup": {
+      "alt": "Responsive Design Mockup mit Desktop-, Tablet- und Mobilansichten"
+    },
+    "features": {
+      "responsive": {
+        "title": "Vollständig Responsiv",
+        "description": "Optimiert für alle Bildschirmgrößen und Geräte"
+      },
+      "mobile": {
+        "title": "Mobile First",
+        "description": "Mit Fokus auf mobile Nutzer entwickelt"
+      },
+      "performance": {
+        "title": "Hohe Performance",
+        "description": "Schnelle Ladezeiten und flüssige Interaktionen"
+      }
+    }
+  },
   "contact": {
     "title": "Bereit für die Transformation Ihres Unternehmens?",
     "description": "Lassen Sie uns besprechen, wie wir Ihnen mit unserer Expertise in Softwareentwicklung und Beratung bei der Erreichung Ihrer digitalen Ziele helfen können.",
