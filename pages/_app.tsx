@@ -3,16 +3,12 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import '../src/index.css';
+import '../src/i18n'; // Import i18n synchronously
 
 export default function App({ Component, pageProps }: AppProps) {
   const [queryClient] = useState(() => new QueryClient());
-
-  useEffect(() => {
-    // Initialize i18n on client side
-    import('../src/i18n').catch(console.error);
-  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
