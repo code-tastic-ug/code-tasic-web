@@ -1,9 +1,8 @@
-
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
-import en from './locales/en.json';
-import de from './locales/de.json';
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import LanguageDetector from "i18next-browser-languagedetector";
+import en from "./locales/en.json";
+import de from "./locales/de.json";
 
 // Only initialize if not already initialized (prevents double initialization)
 if (!i18n.isInitialized) {
@@ -13,16 +12,23 @@ if (!i18n.isInitialized) {
     .init({
       resources: {
         en: { translation: en },
-        de: { translation: de }
+        de: { translation: de },
       },
-      fallbackLng: 'en',
-      lng: 'en', // Set default language to prevent hydration issues
+      fallbackLng: "de", // German as default fallback
+      // Remove lng to enable browser language detection
+      detection: {
+        // Configure language detection options
+        order: ["localStorage", "navigator", "htmlTag"],
+        lookupLocalStorage: "i18nextLng",
+        caches: ["localStorage"],
+        excludeCacheFor: ["cimode"], // Don't cache in development mode
+      },
       interpolation: {
-        escapeValue: false
+        escapeValue: false,
       },
       react: {
-        useSuspense: false // Disable suspense to prevent hydration issues
-      }
+        useSuspense: false, // Disable suspense to prevent hydration issues
+      },
     });
 }
 
