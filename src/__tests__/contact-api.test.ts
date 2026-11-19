@@ -5,7 +5,7 @@ vi.mock("@sendgrid/mail", () => ({
 }));
 
 import sgMail from "@sendgrid/mail";
-import handler from "../contact";
+import handler from "../../pages/api/contact";
 
 const call = async (method: string, body?: unknown) => {
   const res = { status: vi.fn().mockReturnThis(), json: vi.fn().mockReturnThis() };
