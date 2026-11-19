@@ -1,7 +1,7 @@
 
 import { Mail, Phone } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/site/Navbar";
 
 const Imprint = () => {
   return (

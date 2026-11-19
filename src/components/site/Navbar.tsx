@@ -1,0 +1,91 @@
+import Link from "next/link";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Menu, X } from "lucide-react";
+import LanguageToggle from "./LanguageToggle";
+import Wordmark from "./Wordmark";
+
+const LINKS = [
+  ["leistungen", "/#leistungen"],
+  ["vorgehen", "/#vorgehen"],
+  ["referenzen", "/#referenzen"],
+  ["ueber", "/#ueber"],
+] as const;
+
+const ctaClass =
+  "inline-flex items-center justify-center rounded-[10px] bg-brand-green font-semibold text-brand-ink hover:bg-primary-dark";
+
+export default function Navbar() {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-brand-line bg-white">
+      <nav
+        aria-label="Hauptnavigation"
+        className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-6 px-5 md:h-[76px] md:px-20"
+      >
+        <Link href="/" className="flex items-baseline gap-2.5 no-underline">
+          <Wordmark />
+          <span className="hidden text-[13px] text-brand-muted lg:inline">
+            {t("nav.tagline")}
+          </span>
+        </Link>
+
+        <div className="hidden items-center gap-8 text-[15px] font-medium md:flex">
+          {LINKS.map(([key, href]) => (
+            <Link key={key} href={href} className="text-brand-ink hover:text-brand-deep">
+              {t(`nav.${key}`)}
+            </Link>
+          ))}
+          <LanguageToggle />
+          <Link href="/#kontakt" className={`${ctaClass} h-12 px-5`}>
+            {t("nav.cta")}
+          </Link>
+        </div>
+
+        <div className="flex items-center gap-2 md:hidden">
+          <Link href="/#kontakt" className={`${ctaClass} h-11 px-3.5 text-sm`}>
+            {t("nav.ctaShort")}
+          </Link>
+          <button
+            type="button"
+            aria-label={open ? t("nav.menuClose") : t("nav.menuOpen")}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-brand-line bg-white"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <div className="border-t border-brand-line bg-white md:hidden">
+          <div className="mx-auto flex max-w-[1120px] flex-col px-5 py-3">
+            {LINKS.map(([key, href]) => (
+              <Link
+                key={key}
+                href={href}
+                onClick={() => setOpen(false)}
+                className="flex h-12 items-center text-base font-medium text-brand-ink"
+              >
+                {t(`nav.${key}`)}
+              </Link>
+            ))}
+            <div className="flex items-center justify-between border-t border-brand-line pt-3">
+              <Link
+                href="/#kontakt"
+                onClick={() => setOpen(false)}
+                className={`${ctaClass} h-12 flex-1 px-5`}
+              >
+                {t("nav.cta")}
+              </Link>
+              <LanguageToggle className="ml-3" />
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
