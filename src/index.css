@@ -95,7 +95,17 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-body text-brand-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading tracking-[-0.01em];
   }
 }

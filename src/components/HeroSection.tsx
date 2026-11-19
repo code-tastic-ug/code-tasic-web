@@ -17,7 +17,7 @@ const HeroSection = () => {
               {/* Decorative Background Shape */}
               <div className="absolute inset-0 flex items-end justify-center pb-0">
                 <div className="w-80 h-80 lg:w-96 lg:h-96 bg-gradient-to-br from-primary/20 to-primary-light/30 rounded-full blur-3xl"></div>
-                <div className="absolute w-96 h-96 lg:w-96 lg:h-96 bg-brand-accent-purple/40 rounded-full transform -translate-x-8 -translate-y-8"></div>
+                <div className="absolute w-96 h-96 lg:w-96 lg:h-96 bg-brand-purple/40 rounded-full transform -translate-x-8 -translate-y-8"></div>
               </div>
 
               {/* Profile Image */}
@@ -82,7 +82,7 @@ const HeroSection = () => {
                 {/* Mobile Decorative Background Shape */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="w-64 h-64 bg-gradient-to-br from-primary/20 to-primary-light/30 rounded-full blur-2xl"></div>
-                  <div className="absolute w-56 h-56 bg-brand-accent-purple/40 rounded-full transform rotate-12 -translate-x-4 -translate-y-4"></div>
+                  <div className="absolute w-56 h-56 bg-brand-purple/40 rounded-full transform rotate-12 -translate-x-4 -translate-y-4"></div>
                 </div>
 
                 {/* Mobile Profile Image */}

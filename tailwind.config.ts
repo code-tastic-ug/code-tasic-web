@@ -35,19 +35,18 @@ export default {
           DEFAULT: "#2d3748",
           foreground: "#ffffff",
         },
-        // Brand Color Palette
+        // Brand palette (spec section 6)
         brand: {
-          primary: "#62CD92", // Buttons, aktive States, Markenfarbe
-          headline: "#0F172A", // Headlines, starke Kontraste
-          accent: {
-            purple: "#7C3AED", // feine Akzente (Icons, Linien, Hover)
-            yellow: "#F9E99F", // feine Akzente (Icons, Linien, Hover)
-          },
-          background: {
-            light: "#F8FAFC", // Backgrounds
-            white: "#FFFFFF", // Backgrounds
-          },
-          text: "#64748B", // Fließtext
+          green: "#62CD92", // flächig: Buttons, Badges, Linien; Text darauf immer ink
+          deep: "#1F7A4D", // grüner Text, Eyebrows, Links
+          tint: "#EAF8F0", // helle grüne Fläche
+          tintLine: "#BFE8D1", // Rand auf tint
+          ink: "#0F172A", // Überschriften, Fließtext dunkel
+          text: "#475569", // Fließtext
+          muted: "#64748B", // Nebentexte, Labels
+          line: "#E2E8F0", // Rahmen, Trennlinien
+          bg: "#F8FAFC", // helle Sektionsfläche
+          purple: "#7C3AED", // einziger Akzent: Funken-Icon in der Hero-Karte
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
@@ -69,6 +68,10 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+      },
+      fontFamily: {
+        heading: ["var(--font-heading)", "sans-serif"],
+        body: ["var(--font-body)", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",
