@@ -1,213 +1,250 @@
 {
+  "meta": {
+    "title": "Codetastic · KI-Lösungen für den Mittelstand",
+    "description": "KI-Assistenten, Automatisierung und individuelle Software für kleine und mittelständische Unternehmen. Potenzialanalyse zum Festpreis. Aus Kelkheim bei Frankfurt."
+  },
   "nav": {
-    "services": "Dienstleistungen",
-    "portfolio": "Portfolio",
-    "contact": "Kontakt",
-    "imprint": "Impressum",
-    "getStarted": "Loslegen"
+    "tagline": "KI für den Mittelstand.",
+    "leistungen": "Leistungen",
+    "vorgehen": "Vorgehen",
+    "referenzen": "Referenzen",
+    "ueber": "Über uns",
+    "cta": "Erstgespräch buchen",
+    "ctaShort": "Erstgespräch",
+    "menuOpen": "Menü öffnen",
+    "menuClose": "Menü schließen",
+    "language": "Sprache wechseln"
   },
   "hero": {
-    "profile": {
-      "imageAlt": "Martina - Frontend-Entwicklerin",
-      "introduction": "Hallo, ich bin Martina, Web-Entwicklerin und Ihre persönliche Ansprechpartnerin bei der Codetastic GmbH. Ich setze Projekte technisch um und gestalte die Benutzeroberfläche, damit Ihre Website modern, übersichtlich und nutzerfreundlich wird."
+    "eyebrow": "KI-Lösungen für kleine und mittelständische Unternehmen",
+    "titleStart": "KI, die in Ihrem Betrieb",
+    "titleHighlight": "wirklich ankommt.",
+    "text": "Wir finden die Stellen, an denen KI Ihnen heute schon Zeit und Geld spart, und setzen sie um: vom ersten Use Case bis zum laufenden Betrieb. Ohne Buzzwords, mit Festpreis und mit mir als festem Ansprechpartner.",
+    "primary": "Kostenloses Erstgespräch (30 Min.)",
+    "secondary": "So arbeiten wir",
+    "checks": {
+      "fixedPrice": "Festpreis-Pakete",
+      "gdpr": "DSGVO-konform, Hosting in der EU",
+      "region": "Rhein-Main und remote"
     },
-    "slide1": {
-      "title": "Modernste",
-      "highlightedTitle": "Softwarelösungen",
-      "description": "Wir entwickeln außergewöhnliche Webanwendungen und bieten Experten-Beratung zur Transformation Ihrer digitalen Präsenz.",
-      "primaryButton": "Projekt starten",
-      "secondaryButton": "Unser Portfolio"
-    },
-    "slide2": {
-      "title": "Moderne Entwicklung",
-      "highlightedTitle": "Best Practices",
-      "description": "Wir nutzen modernste Technologien und agile Methoden, um robuste und skalierbare Lösungen zu liefern.",
-      "primaryButton": "Unser Prozess",
-      "secondaryButton": "Technologien"
-    },
-    "slide3": {
-      "title": "Datengesteuerte",
-      "highlightedTitle": "Lösungen",
-      "description": "Transformieren Sie Ihr Unternehmen mit intelligenter Analytik und datengesteuerten Entscheidungen.",
-      "primaryButton": "Analytik",
-      "secondaryButton": "Fallstudien"
-    },
-    "stats": {
-      "projects": {
-        "value": "50+",
-        "label": "Projekte Abgeschlossen"
+    "example": {
+      "label": "Beispiel: Posteingang-Assistent",
+      "badge": "automatisch",
+      "mailFrom": "Neue E-Mail · Kunde Müller GmbH",
+      "mailBody": "„Hallo, wir bräuchten bis Freitag 40 Stück vom Artikel 7731 in Schwarz, Lieferung nach Hofheim. Was kostet das?“",
+      "step": "KI liest, prüft Lager und Preisliste, bereitet Angebot vor",
+      "rows": {
+        "item": { "k": "Artikel", "v": "7731 · Schwarz · 40 Stk." },
+        "stock": { "k": "Verfügbar", "v": "Ja, ab Lager" },
+        "delivery": { "k": "Lieferung", "v": "Do, 2 Tage vor Termin" },
+        "offer": { "k": "Angebot", "v": "Entwurf fertig, wartet auf Freigabe" }
       },
-      "satisfaction": {
-        "value": "99%",
-        "label": "Kundenzufriedenheit"
+      "approve": "Freigeben & senden",
+      "edit": "Bearbeiten",
+      "note": "Eine von vielen Lösungen. Was bei Ihnen sinnvoll ist, klären wir im Erstgespräch."
+    }
+  },
+  "logos": {
+    "title": "Software, die wir u. a. gebaut haben für"
+  },
+  "pains": {
+    "title": "Kommt Ihnen das bekannt vor?",
+    "intro": "Die meisten Betriebe brauchen keine „KI-Strategie“. Sie brauchen drei Dinge weniger, die jeden Tag Zeit fressen.",
+    "items": {
+      "manual": {
+        "title": "Angebote, Rechnungen, Mails: alles von Hand",
+        "text": "Dieselben Anfragen, dieselben Antworten, jeden Tag. Ihre besten Leute tippen ab, statt zu verkaufen."
       },
-      "support": {
-        "value": "24/7",
-        "label": "Support Verfügbar"
+      "knowledge": {
+        "title": "Das Wissen steckt in PDFs und Köpfen",
+        "text": "Wer eine Antwort braucht, fragt den Kollegen oder sucht eine halbe Stunde. Wenn jemand geht, geht das Wissen mit."
+      },
+      "ai": {
+        "title": "„Wir müssten mal was mit KI machen“",
+        "text": "Alle reden darüber, keiner hat Zeit, es zu prüfen. Und die Angst, viel Geld in ein Spielzeug zu stecken, ist berechtigt."
       }
-    }
-  },
-  "about": {
-    "title": "Warum <span class=\"text-primary\">Code Tastic</span> wählen?",
-    "description": "Wir sind nicht nur Entwickler - wir sind Ihre Technologie-Partner. Unser Team verbindet technische Expertise mit Geschäftssinn, um Lösungen zu liefern, die echte Ergebnisse erzielen.",
-    "benefits": {
-      "customDevelopment": "Maßgeschneiderte Softwareentwicklung nach Ihren Bedürfnissen",
-      "projectManagement": "Vollständiges Projektmanagement und Support",
-      "modernTech": "Moderne Technologien und bewährte Praktiken",
-      "communication": "Transparente Kommunikation und regelmäßige Updates"
-    },
-    "features": {
-      "expertTeam": "Expertenteam",
-      "expertTeamDesc": "Erfahrene Entwickler und Berater mit jahrelanger Branchenerfahrung",
-      "resultOriented": "Ergebnisorientiert",
-      "resultOrientedDesc": "Fokussiert auf messbare Ergebnisse und Unternehmenswert",
-      "agileApproach": "Agiler Ansatz",
-      "agileApproachDesc": "Schneller, iterativer Entwicklungsprozess mit kontinuierlicher Zusammenarbeit"
-    }
-  },
-  "cta": {
-    "title": "Bereit, Ihr Projekt zu starten?",
-    "description": "Lassen Sie uns besprechen, wie wir Ihnen helfen können, Ihre Ideen in leistungsstarke Software-Lösungen zu verwandeln.",
-    "buttons": {
-      "startToday": "Heute starten",
-      "scheduleCall": "Gespräch vereinbaren"
-    },
-    "features": {
-      "consultation": {
-        "value": "Kostenlos",
-        "label": "Erstberatung"
-      },
-      "response": {
-        "value": "48h",
-        "label": "Antwortzeit"
-      },
-      "guarantee": {
-        "value": "100%",
-        "label": "Zufriedenheitsgarantie"
-      }
-    }
-  },
-  "contactForm": {
-    "title": "Kontakt aufnehmen",
-    "description": "Kontaktieren Sie uns für Ihr nächstes Projekt",
-    "fields": {
-      "name": "Name",
-      "email": "E-Mail",
-      "phone": "Telefonnummer",
-      "subject": "Betreff",
-      "message": "Nachricht"
-    },
-    "placeholders": {
-      "name": "Ihr vollständiger Name",
-      "email": "ihre.email@beispiel.de",
-      "phone": "+49 123 456789",
-      "subject": "Worum geht es in Ihrem Projekt?",
-      "message": "Erzählen Sie uns von Ihren Projektanforderungen..."
-    },
-    "buttons": {
-      "cancel": "Abbrechen",
-      "submit": "Nachricht senden",
-      "submitting": "Wird gesendet..."
-    },
-    "success": {
-      "title": "Vielen Dank!",
-      "message": "Wir werden uns innerhalb von 48 Stunden bei Ihnen melden."
-    },
-    "validation": {
-      "nameMin": "Name muss mindestens 2 Zeichen lang sein",
-      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
-      "subjectMin": "Betreff muss mindestens 5 Zeichen lang sein",
-      "messageMin": "Nachricht muss mindestens 10 Zeichen lang sein"
     }
   },
   "services": {
-    "title": "Unsere Dienstleistungen",
-    "sectionTitle": "Unsere <span>Dienstleistungen</span>",
-    "sectionDescription": "Von der Konzeption bis zur Bereitstellung bieten wir umfassende Softwareentwicklungs- und Beratungsdienstleistungen, die auf die Bedürfnisse Ihres Unternehmens zugeschnitten sind.",
-    "webDev": {
-      "title": "Webentwicklung",
-      "description": "Maßgeschneiderte Webanwendungen mit modernsten Technologien"
-    },
-    "consulting": {
-      "title": "IT-Beratung",
-      "description": "Professionelle Begleitung auf Ihrem digitalen Transformationsweg"
-    },
-    "mobileDev": {
-      "title": "Mobile Entwicklung",
-      "description": "Native und plattformübergreifende mobile Anwendungen, die Benutzer auf allen Geräten ansprechen"
-    },
-    "cloudSolutions": {
-      "title": "Cloud-Lösungen",
-      "description": "Skalierbare Cloud-Infrastruktur und Migrationsdienste für moderne Unternehmen"
-    },
-    "databaseDesign": {
-      "title": "Datenbankdesign",
-      "description": "Robuste Datenbankarchitektur und Optimierung für leistungsstarke Anwendungen"
-    },
-    "securitySolutions": {
-      "title": "Sicherheitslösungen",
-      "description": "Umfassende Sicherheitsaudits und Implementierung von Best Practices"
-    }
-  },
-  "portfolio": {
-    "title": "Unser Portfolio",
-    "description": "Entdecken Sie unsere neuesten Projekte mit innovativen Lösungen und modernsten Technologien",
-    "viewDetails": "Details anzeigen →",
-    "cta": {
-      "description": "Haben Sie ein Projekt, das wir gemeinsam umsetzen können? Kontaktieren Sie uns. Ich freue mich auf den Austausch!",
-      "button": "Projekt starten"
-    },
-    "projects": {
-      "sporttotal": {
-        "title": "Sporttotal.tv",
-        "description": "Whitelabel Streaming Plattform"
+    "eyebrow": "Leistungen",
+    "title": "Vier klare Pakete statt Beratungsnebel.",
+    "intro": "Jedes Paket hat ein festes Ergebnis, eine feste Dauer und einen festen Preis. Sie wissen vorher, was Sie bekommen.",
+    "items": {
+      "analysis": {
+        "badge": "1 · Einstieg",
+        "duration": "2 Wochen · Festpreis",
+        "title": "KI-Potenzialanalyse",
+        "text": "Wir schauen uns Ihre Abläufe an, sprechen mit den Leuten, die die Arbeit machen, und finden die drei Stellen mit dem größten Hebel.",
+        "p1": "Priorisierte Use-Case-Liste mit Aufwand und Nutzen",
+        "p2": "Klickbarer Prototyp für den Top-Use-Case",
+        "p3": "Fahrplan und Kostenrahmen für die Umsetzung",
+        "price": "4.900 € netto",
+        "link": "Analyse anfragen →"
       },
-      "taleio": {
-        "title": "Taleio",
-        "description": "Plattform für personalisierte, KI-generierte Hörgeschichten für Kinder"
+      "assistants": {
+        "badge": "2 · Meistgebucht",
+        "duration": "4 bis 8 Wochen",
+        "title": "KI-Assistenten & Automatisierung",
+        "text": "Assistenten, die E-Mails, Dokumente und Anfragen verarbeiten und direkt in Ihre Systeme schreiben. Für Vertrieb, Service, Buchhaltung und Einkauf.",
+        "p1": "Angebots- und Auftragserfassung aus E-Mails",
+        "p2": "Chat-Assistent mit Ihrem Firmenwissen (intern oder für Kunden)",
+        "p3": "Anbindung an ERP, CRM, DATEV, Outlook & Co.",
+        "price": "ab 9.900 € netto",
+        "link": "Beispiele ansehen →"
       },
-      "zattoo": {
-        "title": "Zattoo",
-        "description": "B2B Self-Service Streaming Plattform"
+      "software": {
+        "badge": "3 · Individuell",
+        "duration": "ab 8 Wochen",
+        "title": "Individuelle Software mit KI im Kern",
+        "text": "Wenn es kein Tool von der Stange gibt: Web-Apps, Portale und Plattformen, bei denen KI von Anfang an eingeplant ist. Das haben wir seit Jahren gebaut, lange vor dem Hype.",
+        "p1": "Kundenportale, interne Tools, Buchungs- und Verwaltungssysteme",
+        "p2": "Web und Mobile aus einer Hand",
+        "p3": "Saubere Übergabe, kein Vendor-Lock-in",
+        "price": "Angebot nach Analyse",
+        "link": "Referenzen →"
       },
-      "iti": {
-        "title": "ITI Solutions",
-        "description": "Umsetzung eines digitalen Medienarchivs mit eigenem Content Management System"
-      },
-      "pianorooms": {
-        "title": "Piano Rooms",
-        "description": "Digitale Plattform für Musikräume und Buchungen"
-      },
-      "placeholder": {
-        "title": "Neues Projekt",
-        "description": "Hier könnte bald Ihr Logo stehen"
+      "operations": {
+        "badge": "4 · Laufend",
+        "duration": "monatlich, kündbar",
+        "title": "Betrieb, Schulung & Weiterentwicklung",
+        "text": "Eine KI-Lösung ist kein Projekt, das man abschließt. Wir betreiben sie, halten sie aktuell und bringen Ihr Team dazu, sie wirklich zu nutzen.",
+        "p1": "Hosting in Deutschland oder der EU, auf Wunsch bei Ihnen im Haus",
+        "p2": "Monitoring, Modell-Updates, Kostenkontrolle",
+        "p3": "Workshops für Ihr Team, ohne Tech-Vorkenntnisse",
+        "price": "ab 490 € / Monat",
+        "link": "Mehr erfahren →"
       }
     }
   },
-  "showcase": {
-    "title": "Website-Optimierung für alle Geräte",
-    "description": "Wir optimieren Ihre Website für eine Vielzahl von Geräten und sorgen für perfekte Darstellung auf Desktop, Tablet und Mobilgeräten.",
-    "mockup": {
-      "alt": "Responsive Design Mockup mit Desktop-, Tablet- und Mobilansichten"
+  "process": {
+    "eyebrow": "Vorgehen",
+    "title": "Vom ersten Gespräch zum laufenden System in vier Schritten.",
+    "steps": {
+      "talk": {
+        "label": "Schritt 1 · 30 Minuten",
+        "title": "Erstgespräch",
+        "text": "Sie erzählen, wo es hakt. Wir sagen ehrlich, ob KI hier hilft oder ob eine einfachere Lösung reicht. Kostenlos."
+      },
+      "analysis": {
+        "label": "Schritt 2 · 2 Wochen",
+        "title": "Potenzialanalyse",
+        "text": "Wir prüfen Daten, Systeme und Abläufe und bauen einen ersten Prototyp. Sie sehen, bevor Sie investieren."
+      },
+      "pilot": {
+        "label": "Schritt 3 · 4 bis 8 Wochen",
+        "title": "Pilot im echten Betrieb",
+        "text": "Ein Team, ein Prozess, echte Daten. Wöchentliche Abstimmung, messbares Ergebnis am Ende."
+      },
+      "rollout": {
+        "label": "Schritt 4 · laufend",
+        "title": "Rollout & Betrieb",
+        "text": "Ausrollen auf weitere Bereiche, Team schulen, System betreiben. Sie behalten die Kontrolle über Daten und Kosten."
+      }
+    }
+  },
+  "references": {
+    "eyebrow": "Referenzen",
+    "title": "Was wir gebaut haben.",
+    "taleio": {
+      "kicker": "KI-Produkt · Taleio",
+      "title": "Personalisierte Hörgeschichten für Kinder, vollständig KI-generiert.",
+      "text": "Text, Stimme und Bild entstehen pro Kind individuell. Wir haben Plattform, App und die komplette KI-Pipeline entwickelt: Modelle angebunden, Kosten pro Geschichte im Griff, Inhalte kindgerecht abgesichert.",
+      "tag1": "LLM-Pipeline",
+      "tag2": "Text-to-Speech",
+      "tag3": "Web & App"
     },
-    "features": {
-      "responsive": {
-        "title": "Vollständig Responsiv",
-        "description": "Optimiert für alle Bildschirmgrößen und Geräte"
+    "zattoo": {
+      "kicker": "Plattform · Zattoo",
+      "title": "B2B-Self-Service für Streaming-Partner",
+      "text": "Partner legen Angebote selbst an, statt per E-Mail-Pingpong mit dem Support."
+    },
+    "iti": {
+      "kicker": "Archiv · ITI Solutions",
+      "title": "Digitales Medienarchiv mit eigenem CMS",
+      "text": "Tausende Dokumente durchsuchbar und auffindbar. Die Basis für jeden Wissens-Assistenten."
+    }
+  },
+  "about": {
+    "eyebrow": "Über Codetastic",
+    "title": "Software-Entwickler aus Kelkheim, die KI bauen statt darüber zu reden.",
+    "text": "Codetastic gibt es seit 2011. Wir haben Streaming-Plattformen, Buchungssysteme und ein KI-Produkt mit tausenden Nutzern entwickelt. Dieses Wissen bringen wir jetzt zu Betrieben, die keine eigene IT-Abteilung haben, aber dieselben Probleme.",
+    "name": "Florian Klotz, Geschäftsführer",
+    "role": "Ihr direkter Ansprechpartner, vom ersten Gespräch bis zum Betrieb.",
+    "photoPending": "Foto folgt",
+    "points": {
+      "contact": {
+        "title": "Ein Ansprechpartner",
+        "text": "Sie reden mit der Person, die auch baut. Kein Projektleiter dazwischen."
       },
-      "mobile": {
-        "title": "Mobile First",
-        "description": "Mit Fokus auf mobile Nutzer entwickelt"
+      "prices": {
+        "title": "Festpreise",
+        "text": "Keine Stundenzettel-Überraschungen. Jedes Paket hat einen Preis."
       },
-      "performance": {
-        "title": "Hohe Performance",
-        "description": "Schnelle Ladezeiten und flüssige Interaktionen"
+      "data": {
+        "title": "Ihre Daten bleiben Ihre",
+        "text": "EU-Hosting, Auftragsverarbeitung, auf Wunsch Modelle auf eigener Hardware."
+      },
+      "honest": {
+        "title": "Ehrlich, wenn KI nichts bringt",
+        "text": "Manchmal reicht ein gutes Formular. Das sagen wir Ihnen auch."
+      }
+    }
+  },
+  "faq": {
+    "eyebrow": "Häufige Fragen",
+    "title": "Was Geschäftsführer uns zuerst fragen.",
+    "items": {
+      "data": {
+        "q": "Landen unsere Kundendaten bei OpenAI oder Google?",
+        "a": "Nur wenn Sie das wollen. Wir arbeiten mit europäischen Anbietern, Verträgen zur Auftragsverarbeitung oder Modellen, die auf Ihrem eigenen Server laufen."
+      },
+      "cost": {
+        "q": "Was kostet das?",
+        "a": "Die Potenzialanalyse kostet 4.900 € netto. Ein erster Assistent liegt meist zwischen 10.000 und 30.000 €, der Betrieb ab 490 € im Monat. Danach wissen Sie genau, was die Umsetzung kostet, bevor Sie zusagen."
+      },
+      "it": {
+        "q": "Wir haben keine IT-Abteilung. Geht das trotzdem?",
+        "a": "Das ist der Normalfall bei unseren Kunden. Wir übernehmen Betrieb und Wartung und schulen die Leute, die damit arbeiten."
+      },
+      "speed": {
+        "q": "Wie schnell sehen wir Ergebnisse?",
+        "a": "Einen Prototyp nach zwei Wochen, einen Piloten im echten Betrieb nach vier bis acht. Wenn es länger dauert, sagen wir das im Erstgespräch."
       }
     }
   },
   "contact": {
-    "title": "Bereit für die Transformation Ihres Unternehmens?",
-    "description": "Lassen Sie uns besprechen, wie wir Ihnen mit unserer Expertise in Softwareentwicklung und Beratung bei der Erreichung Ihrer digitalen Ziele helfen können.",
-    "button": "Kontaktieren Sie uns"
+    "eyebrow": "Erstgespräch",
+    "title": "30 Minuten über Ihren Betrieb. Keine Folien, keine Verpflichtung.",
+    "text": "Sie beschreiben, was Sie nervt. Wir sagen Ihnen am Ende des Gesprächs, ob und wie KI da hilft, und was es ungefähr kostet.",
+    "phone": "+49 151 25940453",
+    "email": "florian@codetastic.io",
+    "location": "Kelkheim bei Frankfurt · vor Ort im Rhein-Main-Gebiet, sonst remote",
+    "callButton": "Oder direkt anrufen",
+    "form": {
+      "name": "Name",
+      "company": "Unternehmen",
+      "contact": "E-Mail oder Telefon",
+      "message": "Was kostet Sie gerade am meisten Zeit?",
+      "messagePlaceholder": "z. B. Angebote schreiben, Rechnungen prüfen, Kundenanfragen beantworten …",
+      "submit": "Erstgespräch anfragen",
+      "submitting": "Wird gesendet …",
+      "note": "Antwort innerhalb eines Werktags. Ihre Angaben nutzen wir nur, um Sie zurückzurufen.",
+      "success": "Danke! Ich melde mich innerhalb eines Werktags. – Florian",
+      "error": "Das hat nicht geklappt. Rufen Sie mich an unter +49 151 25940453 oder schreiben Sie an florian@codetastic.io.",
+      "validation": {
+        "name": "Bitte Ihren Namen eingeben",
+        "contact": "Bitte E-Mail-Adresse oder Telefonnummer eingeben",
+        "message": "Bitte kurz beschreiben, worum es geht"
+      }
+    }
+  },
+  "footer": {
+    "address": "Codetastic GmbH · Am Reitplatz 2b · 65779 Kelkheim",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "linkedin": "LinkedIn"
+  },
+  "imprint": {
+    "title": "Impressum"
   }
 }
