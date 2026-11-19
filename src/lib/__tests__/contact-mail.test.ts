@@ -39,3 +39,17 @@ it("helpers", () => {
   expect(isEmail("x@y.de")).toBe(true);
   expect(isEmail("+49 151")).toBe(false);
 });
+
+it("rejects contact values that only look like email addresses", () => {
+  for (const bad of ["<max@firma.de>", "max@firma.de;", "max@firma.de,", "max@firma.de/0151123", "max@firma", "@firma.de"]) {
+    expect(isEmail(bad), bad).toBe(false);
+  }
+  for (const good of ["max.mustermann@firma-gmbh.de", "max+x@sub.firma.co.uk", " Max@Firma.DE "]) {
+    expect(isEmail(good), good).toBe(true);
+  }
+});
+
+it("does not set replyTo for non-email contacts", () => {
+  const { notification } = buildMails({ name: "A", contact: "<max@firma.de>", message: "hallo hallo", language: "de" }, env);
+  expect(notification.replyTo).toBeUndefined();
+});

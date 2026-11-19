@@ -4,7 +4,11 @@ import { buildMails, type ContactRequest } from "@/lib/contact-mail";
 
 type ResponseData = { success?: boolean; error?: string };
 
-const isNonEmptyString = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
+export const MESSAGE_MAX_LENGTH = 5000;
+const FIELD_MAX_LENGTH = 200;
+
+const isFilled = (v: unknown, max: number): v is string =>
+  typeof v === "string" && v.trim().length > 0 && v.length <= max;
 
 export default async function handler(
   req: NextApiRequest,
@@ -14,9 +18,20 @@ export default async function handler(
     return res.status(405).json({ error: "Method Not Allowed" });
   }
 
-  const body = (req.body ?? {}) as Partial<ContactRequest>;
-  if (!isNonEmptyString(body.name) || !isNonEmptyString(body.contact) || !isNonEmptyString(body.message)) {
-    return res.status(400).json({ error: "Missing required fields" });
+  const body = (req.body ?? {}) as Partial<ContactRequest> & { website?: unknown };
+
+  // Honeypot: real visitors never see or fill this field.
+  if (typeof body.website === "string" && body.website.trim() !== "") {
+    return res.status(200).json({ success: true });
+  }
+
+  if (
+    !isFilled(body.name, FIELD_MAX_LENGTH) ||
+    !isFilled(body.contact, FIELD_MAX_LENGTH) ||
+    !isFilled(body.message, MESSAGE_MAX_LENGTH) ||
+    (body.company !== undefined && typeof body.company === "string" && body.company.length > FIELD_MAX_LENGTH)
+  ) {
+    return res.status(400).json({ error: "Missing or too long fields" });
   }
 
   const apiKey = process.env.SENDGRID_API_KEY;
@@ -30,31 +45,41 @@ export default async function handler(
     to: process.env.TO_EMAIL || "florian@codetastic.io",
   };
 
+  sgMail.setApiKey(apiKey);
+  const { notification, autoReply } = buildMails(
+    {
+      name: body.name,
+      company: typeof body.company === "string" ? body.company : undefined,
+      contact: body.contact,
+      message: body.message,
+      language: body.language === "en" ? "en" : "de",
+    },
+    env
+  );
+
   try {
-    sgMail.setApiKey(apiKey);
-    const { notification, autoReply } = buildMails(
-      {
-        name: body.name,
-        company: typeof body.company === "string" ? body.company : undefined,
-        contact: body.contact,
-        message: body.message,
-        language: body.language === "en" ? "en" : "de",
-      },
-      env
-    );
-
     await sgMail.send(notification);
-    if (autoReply) {
-      await sgMail.send(autoReply);
-    }
-
-    return res.status(200).json({ success: true });
   } catch (error) {
-    const detail =
-      error && typeof error === "object" && "response" in error
-        ? (error as { response?: { body?: unknown } }).response?.body
-        : undefined;
-    console.error("Contact form send failed", detail ?? (error instanceof Error ? error.message : error));
+    console.error("Contact notification failed", describe(error));
     return res.status(500).json({ error: "Failed to send message" });
   }
+
+  // The enquiry has reached Florian; a failing courtesy reply must not make
+  // the visitor think the request was lost and resubmit.
+  if (autoReply) {
+    try {
+      await sgMail.send(autoReply);
+    } catch (error) {
+      console.error("Contact auto-reply failed", describe(error));
+    }
+  }
+
+  return res.status(200).json({ success: true });
+}
+
+function describe(error: unknown): unknown {
+  if (error && typeof error === "object" && "response" in error) {
+    return (error as { response?: { body?: unknown } }).response?.body;
+  }
+  return error instanceof Error ? error.message : error;
 }

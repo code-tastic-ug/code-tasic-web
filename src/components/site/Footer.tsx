@@ -22,9 +22,11 @@ export default function Footer() {
           <Link href="/datenschutz" className={linkClass}>
             {t("footer.privacy")}
           </Link>
-          <a href={SITE.linkedin} rel="noopener" className={linkClass}>
-            {t("footer.linkedin")}
-          </a>
+          {SITE.linkedin && (
+            <a href={SITE.linkedin} rel="noopener" className={linkClass}>
+              {t("footer.linkedin")}
+            </a>
+          )}
           <LanguageToggle />
         </div>
       </div>

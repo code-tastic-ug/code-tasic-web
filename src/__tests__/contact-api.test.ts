@@ -32,3 +32,24 @@ it("sends one mail for phone contacts and two for email contacts", async () => {
   await call("POST", { name: "A", contact: "a@b.de", message: "hallo hallo", language: "de" });
   expect(sgMail.send).toHaveBeenCalledTimes(3);
 });
+
+it("still returns 200 when only the auto-reply fails", async () => {
+  (sgMail.send as ReturnType<typeof vi.fn>)
+    .mockResolvedValueOnce([{}])
+    .mockRejectedValueOnce(new Error("auto reply rejected"));
+  const res = await call("POST", { name: "A", contact: "a@b.de", message: "hallo hallo", language: "de" });
+  expect(res.status).toHaveBeenCalledWith(200);
+  expect(sgMail.send).toHaveBeenCalledTimes(2);
+});
+
+it("rejects messages over 5000 characters", async () => {
+  const res = await call("POST", { name: "A", contact: "a@b.de", message: "x".repeat(5001), language: "de" });
+  expect(res.status).toHaveBeenCalledWith(400);
+  expect(sgMail.send).not.toHaveBeenCalled();
+});
+
+it("silently drops submissions with the honeypot filled", async () => {
+  const res = await call("POST", { name: "A", contact: "a@b.de", message: "hallo hallo", language: "de", website: "http://spam" });
+  expect(res.status).toHaveBeenCalledWith(200);
+  expect(sgMail.send).not.toHaveBeenCalled();
+});

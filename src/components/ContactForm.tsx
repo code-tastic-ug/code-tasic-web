@@ -13,14 +13,16 @@ type FormValues = {
   company: string;
   contact: string;
   message: string;
+  website: string; // honeypot, stays empty for humans
 };
 
 const buildSchema = (t: (key: string) => string) =>
   z.object({
-    name: z.string().min(2, t("contact.form.validation.name")),
-    company: z.string().optional().default(""),
-    contact: z.string().min(5, t("contact.form.validation.contact")),
-    message: z.string().min(10, t("contact.form.validation.message")),
+    name: z.string().min(2, t("contact.form.validation.name")).max(200),
+    company: z.string().max(200).optional().default(""),
+    contact: z.string().min(5, t("contact.form.validation.contact")).max(200),
+    message: z.string().min(10, t("contact.form.validation.message")).max(5000),
+    website: z.string().optional().default(""),
   });
 
 const fieldClass =
@@ -36,7 +38,7 @@ export default function ContactForm() {
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(buildSchema(t)),
-    defaultValues: { name: "", company: "", contact: "", message: "" },
+    defaultValues: { name: "", company: "", contact: "", message: "", website: "" },
   });
 
   const onSubmit = async (values: FormValues) => {
@@ -74,8 +76,13 @@ export default function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="flex flex-col gap-4 rounded-2xl border border-brand-line bg-brand-bg p-6 md:p-8"
+      className="relative flex flex-col gap-4 rounded-2xl border border-brand-line bg-brand-bg p-6 md:p-8"
     >
+      <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+        <label htmlFor="cf-website">Website</label>
+        <input id="cf-website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+      </div>
+
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="cf-name" className="text-sm font-semibold">
           {t("contact.form.name")}

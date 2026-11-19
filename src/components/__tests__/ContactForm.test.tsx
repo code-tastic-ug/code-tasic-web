@@ -38,6 +38,7 @@ it("posts the new field set and shows inline success", async () => {
     company: "",
     contact: "anna@beispiel.de",
     message: "Angebote schreiben dauert ewig.",
+    website: "",
     language: "de",
   });
 });

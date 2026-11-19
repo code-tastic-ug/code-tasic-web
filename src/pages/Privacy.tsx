@@ -29,8 +29,12 @@ const Privacy = () => {
           Sie können unsere Website ohne Angabe personenbezogener Daten besuchen. Beim Aufruf der
           Seiten verarbeitet unser Hosting-Anbieter technisch notwendige Daten (IP-Adresse,
           Zeitpunkt des Zugriffs, aufgerufene Seite, Browsertyp) in Server-Logs, um die Website
-          auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO). Diese Website setzt keine
-          Analyse- oder Tracking-Dienste ein und verwendet keine Cookies zu Werbezwecken.
+          auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO). Hosting-Anbieter ist Vercel
+          Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA; die Auslieferung erfolgt über
+          Server in der EU (Region Frankfurt). Mit Vercel besteht ein Vertrag zur
+          Auftragsverarbeitung; soweit Daten in die USA übermittelt werden, geschieht dies auf
+          Grundlage der EU-Standardvertragsklauseln. Diese Website setzt keine Analyse- oder
+          Tracking-Dienste ein und verwendet keine Cookies zu Werbezwecken.
         </p>
       </section>
 
@@ -40,9 +44,11 @@ const Privacy = () => {
           Wenn Sie uns über das Kontaktformular eine Anfrage senden, verarbeiten wir die von Ihnen
           angegebenen Daten (Name, optional Unternehmen, E-Mail-Adresse oder Telefonnummer sowie
           Ihre Nachricht) ausschließlich, um Ihre Anfrage zu beantworten und einen Termin für das
-          Erstgespräch zu vereinbaren (Art. 6 Abs. 1 lit. b DSGVO). Die Zustellung erfolgt über den
-          E-Mail-Dienst SendGrid (Twilio Inc.), mit dem ein Vertrag zur Auftragsverarbeitung
-          besteht. Die Verarbeitung des Formulars findet auf Servern in der EU statt. Ihre Angaben
+          Erstgespräch zu vereinbaren (Art. 6 Abs. 1 lit. b DSGVO). Das Formular wird auf einem
+          Server von Vercel in der EU (Region Frankfurt) entgegengenommen. Die Zustellung der
+          E-Mail erfolgt über den E-Mail-Dienst SendGrid der Twilio Inc., 101 Spear Street, San
+          Francisco, CA 94105, USA. Mit Twilio besteht ein Vertrag zur Auftragsverarbeitung; die
+          Übermittlung in die USA stützt sich auf die EU-Standardvertragsklauseln. Ihre Angaben
           werden gelöscht, sobald die Anfrage abgeschlossen ist und keine gesetzlichen
           Aufbewahrungspflichten entgegenstehen.
         </p>

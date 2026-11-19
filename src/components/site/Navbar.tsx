@@ -23,9 +23,9 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-brand-line bg-white">
       <nav
         aria-label="Hauptnavigation"
-        className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-6 px-5 md:h-[76px] md:px-20"
+        className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-3 px-5 md:h-[76px] md:gap-6 md:px-20"
       >
-        <Link href="/" className="flex items-baseline gap-2.5 no-underline">
+        <Link href="/" className="flex min-w-0 items-baseline gap-2.5 no-underline">
           <Wordmark />
           <span className="hidden text-[13px] text-brand-muted lg:inline">
             {t("nav.tagline")}
@@ -45,7 +45,7 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
-          <Link href="/#kontakt" className={`${ctaClass} h-11 px-3.5 text-sm`}>
+          <Link href="/#kontakt" className={`${ctaClass} hidden h-11 px-3 text-sm min-[340px]:inline-flex`}>
             {t("nav.ctaShort")}
           </Link>
           <button

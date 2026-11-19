@@ -25,8 +25,12 @@ export function escapeHtml(s: string): string {
     .replace(/'/g, "&#39;");
 }
 
+// Strict enough that SendGrid accepts the value as replyTo/to; anything with
+// brackets, separators or paths is treated as "not an email" (phone path).
+const EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+
 export function isEmail(s: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.trim());
+  return EMAIL.test(s.trim());
 }
 
 const COPY = {

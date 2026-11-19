@@ -1,5 +1,5 @@
-// Platzhalter, bis Florian die URL liefert (Spec Abschnitt 9).
-export const LINKEDIN_URL = "https://www.linkedin.com/";
+// Leer, bis Florian die URL liefert (Spec Abschnitt 9); der Footer zeigt den Link erst dann.
+export const LINKEDIN_URL = "";
 
 export const SITE = {
   phone: "+49 151 25940453",

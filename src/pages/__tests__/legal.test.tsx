@@ -21,3 +21,11 @@ it("imprint shows company data and links to privacy", () => {
   expect(screen.getByRole("link", { name: "Datenschutz" })).toHaveAttribute("href", "/datenschutz");
   expect(screen.queryByText(/Google Analytics/)).toBeNull();
 });
+
+it("privacy page names the providers and the US transfer basis", () => {
+  const { container } = render(<Privacy />);
+  expect(container.textContent).toContain("Vercel");
+  expect(container.textContent).toContain("Twilio");
+  expect(container.textContent).toContain("Standardvertragsklauseln");
+  expect(container.textContent).not.toContain("findet auf Servern in der EU statt");
+});
