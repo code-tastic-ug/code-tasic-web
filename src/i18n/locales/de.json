@@ -95,9 +95,7 @@
       "email": "E-Mail",
       "phone": "Telefonnummer",
       "subject": "Betreff",
-      "message": "Nachricht",
-      "date": "Datum",
-      "time": "Uhrzeit"
+      "message": "Nachricht"
     },
     "placeholders": {
       "name": "Ihr vollständiger Name",

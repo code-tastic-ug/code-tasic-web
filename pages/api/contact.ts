@@ -205,7 +205,7 @@ export default async function handler(
 
     // Log SendGrid specific error details
     if (error && typeof error === "object" && "response" in error) {
-      const sgError = error as any;
+      const sgError = error as { response?: { body?: unknown } };
       if (sgError.response && sgError.response.body) {
         console.error(
           "SendGrid error details:",
