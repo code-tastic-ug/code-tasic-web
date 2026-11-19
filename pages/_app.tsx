@@ -4,9 +4,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "../src/index.css";
-import "../src/i18n"; // Import i18n synchronously
+import i18n from "../src/i18n";
+import { detectLanguage } from "../src/i18n/detect";
 
 const bodyFont = Inter({
   subsets: ["latin"],
@@ -22,6 +23,13 @@ const headingFont = Space_Grotesk({
 
 export default function App({ Component, pageProps }: AppProps) {
   const [queryClient] = useState(() => new QueryClient());
+
+  useEffect(() => {
+    const detected = detectLanguage();
+    if (detected !== i18n.language) {
+      i18n.changeLanguage(detected);
+    }
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

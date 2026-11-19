@@ -31,7 +31,7 @@ export default function HeroExample() {
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-[10px] border border-brand-tintLine bg-brand-tint p-3.5 text-sm">
           {ROWS.map((row) => (
             <div key={row} className="contents">
-              <dt className="text-brand-muted">{t(`hero.example.rows.${row}.k`)}</dt>
+              <dt className="text-brand-text">{t(`hero.example.rows.${row}.k`)}</dt>
               <dd className="m-0 font-semibold text-brand-ink">{t(`hero.example.rows.${row}.v`)}</dd>
             </div>
           ))}

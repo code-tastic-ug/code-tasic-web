@@ -1,11 +1,12 @@
 import { useTranslation } from "react-i18next";
 
+// Downsized copies in public/logos; width/height keep the aspect ratio at 28 px height.
 const LOGOS = [
-  { src: "/zattoo.svg", alt: "Zattoo" },
-  { src: "/sporttotal.png", alt: "sporttotal.tv" },
-  { src: "/iti.svg", alt: "ITI Solutions" },
-  { src: "/taleio.png", alt: "Taleio" },
-  { src: "/piano-rooms.png", alt: "Piano Rooms" },
+  { src: "/logos/zattoo.svg", alt: "Zattoo", width: 101, height: 28 },
+  { src: "/logos/sporttotal.png", alt: "sporttotal.tv", width: 28, height: 28 },
+  { src: "/logos/iti.svg", alt: "ITI Solutions", width: 34, height: 28 },
+  { src: "/logos/taleio.png", alt: "Taleio", width: 36, height: 28 },
+  { src: "/logos/piano-rooms.png", alt: "Piano Rooms", width: 118, height: 20 },
 ];
 
 export default function LogoStrip() {
@@ -21,8 +22,9 @@ export default function LogoStrip() {
               <img
                 src={logo.src}
                 alt={logo.alt}
-                loading="lazy"
-                className="h-6 w-auto max-w-[120px] object-contain opacity-70 grayscale md:h-7"
+                width={logo.width}
+                height={logo.height}
+                className="h-auto w-auto max-h-7 opacity-70 grayscale"
               />
             </li>
           ))}
