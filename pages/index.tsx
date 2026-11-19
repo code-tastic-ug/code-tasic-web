@@ -4,8 +4,6 @@ import ServicesSection from "@/components/ServicesSection";
 import ShowcaseSection from "@/components/ShowcaseSection";
 import PortfolioSection from "@/components/PortfolioSection";
 import AboutSection from "@/components/AboutSection";
-import ContactSection from "@/components/ContactSection";
-import CTASection from "@/components/CTASection";
 
 export default function Home() {
   return (
@@ -16,7 +14,6 @@ export default function Home() {
       <ShowcaseSection />
       <PortfolioSection />
       <AboutSection />
-      <ContactSection />
     </div>
   );
 }
