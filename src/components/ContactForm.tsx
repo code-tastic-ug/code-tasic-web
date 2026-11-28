@@ -52,10 +52,16 @@ export default function ContactForm() {
           language: i18n.language?.startsWith("en") ? "en" : "de",
         }),
       });
-      if (!response.ok) throw new Error(`status ${response.status}`);
-      setState("success");
+      if (response.ok) {
+        setState("success");
+      } else {
+        // Expected failure path (mail service down, misconfigured): the form shows the
+        // phone/e-mail fallback. No console.error here, Next's dev overlay would surface it.
+        console.warn("Contact form: server responded with status", response.status);
+        setState("error");
+      }
     } catch (error) {
-      console.error("Contact form error:", error);
+      console.warn("Contact form: request failed", error instanceof Error ? error.message : error);
       setState("error");
     }
   };

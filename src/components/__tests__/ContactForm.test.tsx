@@ -45,10 +45,13 @@ it("posts the new field set and shows inline success", async () => {
 
 it("keeps the input and shows a fallback on server error", async () => {
   vi.spyOn(global, "fetch").mockResolvedValue(new Response("{}", { status: 500 }));
+  const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
   render(<ContactForm />);
   await fill();
   await userEvent.click(screen.getByRole("button", { name: "Erstgespräch anfragen" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("+49 151 25940453");
   expect(screen.getByLabelText("Name")).toHaveValue("Anna Beispiel");
   expect(screen.getByRole("button", { name: "Erstgespräch anfragen" })).toBeEnabled();
+  // A handled failure must not surface as an uncaught-looking error (Next's dev overlay shows console.error).
+  expect(consoleError).not.toHaveBeenCalled();
 });
