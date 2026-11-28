@@ -1,237 +1,162 @@
-import React, { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
+import { Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { useTranslation } from "react-i18next";
-import i18n from "@/i18n";
-import { Mail, Phone, User, MessageSquare, Send, Loader2 } from "lucide-react";
-import { useToast } from "@/components/ui/use-toast";
-// Remove the utility import since we'll use the API route
 
-const createContactFormSchema = (t: (key: string) => string) =>
-  z.object({
-    name: z.string().min(2, t("contactForm.validation.nameMin")),
-    email: z.string().email(t("contactForm.validation.emailInvalid")),
-    phone: z.string().optional(),
-    subject: z.string().min(5, t("contactForm.validation.subjectMin")),
-    message: z.string().min(10, t("contactForm.validation.messageMin")),
-  });
-
-type ContactFormData = {
+type FormValues = {
   name: string;
-  email: string;
-  phone?: string;
-  subject: string;
+  company: string;
+  contact: string;
   message: string;
+  website: string; // honeypot, stays empty for humans
 };
 
-interface ContactFormProps {
-  onClose?: () => void;
-}
+const buildSchema = (t: (key: string) => string) =>
+  z.object({
+    name: z.string().min(2, t("contact.form.validation.name")).max(200),
+    company: z.string().max(200).optional().default(""),
+    contact: z.string().min(5, t("contact.form.validation.contact")).max(200),
+    message: z.string().min(10, t("contact.form.validation.message")).max(5000),
+    website: z.string().optional().default(""),
+  });
 
-const ContactForm: React.FC<ContactFormProps> = ({ onClose }) => {
-  const { t } = useTranslation();
-  const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+const fieldClass =
+  "h-[46px] rounded-lg border-[#CBD5E1] bg-white px-3.5 text-[15px] focus-visible:ring-brand-deep";
 
-  const contactFormSchema = createContactFormSchema(t);
+export default function ContactForm() {
+  const { t, i18n } = useTranslation();
+  const [state, setState] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  // Signed timing token, fetched once when the visitor starts filling the form.
+  const tokenRequest = useRef<Promise<string> | null>(null);
+
+  const requestToken = () => {
+    if (!tokenRequest.current) {
+      tokenRequest.current = fetch("/api/contact-token")
+        .then((r) => (r.ok ? r.json() : {}))
+        .then((data: { token?: string }) => data.token ?? "")
+        .catch(() => "");
+    }
+    return tokenRequest.current;
+  };
 
   const {
     register,
     handleSubmit,
     formState: { errors },
-    reset,
-  } = useForm<ContactFormData>({
-    resolver: zodResolver(contactFormSchema),
+  } = useForm<FormValues>({
+    resolver: zodResolver(buildSchema(t)),
+    defaultValues: { name: "", company: "", contact: "", message: "", website: "" },
   });
 
-  const onSubmit = async (data: ContactFormData) => {
-    setIsSubmitting(true);
-
+  const onSubmit = async (values: FormValues) => {
+    setState("submitting");
     try {
-      // Add current language to the form data
-      const formDataWithLanguage = {
-        ...data,
-        language: i18n.language || 'de'
-      };
-
+      const token = await requestToken();
       const response = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formDataWithLanguage),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...values,
+          language: i18n.language?.startsWith("en") ? "en" : "de",
+          token,
+        }),
       });
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.error || "Failed to send message");
+      if (response.ok) {
+        setState("success");
+      } else {
+        // Expected failure path (mail service down, misconfigured): the form shows the
+        // phone/e-mail fallback. No console.error here, Next's dev overlay would surface it.
+        console.warn("Contact form: server responded with status", response.status);
+        setState("error");
       }
-
-      toast({
-        title: t("contactForm.success.title"),
-        description: t("contactForm.success.message"),
-      });
-
-      reset();
-      onClose?.();
     } catch (error) {
-      console.error("Contact form error:", error);
-      toast({
-        title: "Error",
-        description:
-          "Failed to send message. Please try again or contact us directly at martina@codetastic.io",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
+      console.warn("Contact form: request failed", error instanceof Error ? error.message : error);
+      setState("error");
     }
   };
 
+  if (state === "success") {
+    return (
+      <div className="rounded-2xl border border-brand-tintLine bg-brand-tint p-8">
+        <p role="status" className="text-lg font-semibold text-brand-ink">
+          {t("contact.form.success")}
+        </p>
+      </div>
+    );
+  }
+
+  const submitting = state === "submitting";
+
   return (
-    <div className="max-w-md mx-auto bg-white rounded-lg">
-      <div className="text-center mb-6">
-        <h3 className="text-2xl font-bold text-gray-900 mb-2">
-          {t("contactForm.title")}
-        </h3>
-        <p className="text-gray-600">{t("contactForm.description")}</p>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      onFocus={requestToken}
+      noValidate
+      className="relative flex flex-col gap-4 rounded-2xl border border-brand-line bg-brand-bg p-6 md:p-8"
+    >
+      <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+        <label htmlFor="cf-website">Website</label>
+        <input id="cf-website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div>
-          <Label
-            htmlFor="name"
-            className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2"
-          >
-            <User className="h-4 w-4" />
-            {t("contactForm.fields.name")}
-          </Label>
-          <Input
-            id="name"
-            {...register("name")}
-            placeholder={t("contactForm.placeholders.name")}
-            className={errors.name ? "border-red-500" : ""}
-          />
-          {errors.name && (
-            <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
-          )}
-        </div>
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="cf-name" className="text-sm font-semibold">
+          {t("contact.form.name")}
+        </Label>
+        <Input id="cf-name" autoComplete="name" className={fieldClass} {...register("name")} />
+        {errors.name && <p className="text-sm text-red-700">{errors.name.message}</p>}
+      </div>
 
-        <div>
-          <Label
-            htmlFor="email"
-            className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2"
-          >
-            <Mail className="h-4 w-4" />
-            {t("contactForm.fields.email")}
-          </Label>
-          <Input
-            id="email"
-            type="email"
-            {...register("email")}
-            placeholder={t("contactForm.placeholders.email")}
-            className={errors.email ? "border-red-500" : ""}
-          />
-          {errors.email && (
-            <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
-          )}
-        </div>
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="cf-company" className="text-sm font-semibold">
+          {t("contact.form.company")}
+        </Label>
+        <Input id="cf-company" autoComplete="organization" className={fieldClass} {...register("company")} />
+      </div>
 
-        <div>
-          <Label
-            htmlFor="phone"
-            className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2"
-          >
-            <Phone className="h-4 w-4" />
-            {t("contactForm.fields.phone")} (Optional)
-          </Label>
-          <Input
-            id="phone"
-            type="tel"
-            {...register("phone")}
-            placeholder={t("contactForm.placeholders.phone")}
-          />
-        </div>
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="cf-contact" className="text-sm font-semibold">
+          {t("contact.form.contact")}
+        </Label>
+        <Input id="cf-contact" className={fieldClass} {...register("contact")} />
+        {errors.contact && <p className="text-sm text-red-700">{errors.contact.message}</p>}
+      </div>
 
-        <div>
-          <Label
-            htmlFor="subject"
-            className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2"
-          >
-            <MessageSquare className="h-4 w-4" />
-            {t("contactForm.fields.subject")}
-          </Label>
-          <Input
-            id="subject"
-            {...register("subject")}
-            placeholder={t("contactForm.placeholders.subject")}
-            className={errors.subject ? "border-red-500" : ""}
-          />
-          {errors.subject && (
-            <p className="text-red-500 text-sm mt-1">
-              {errors.subject.message}
-            </p>
-          )}
-        </div>
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="cf-message" className="text-sm font-semibold">
+          {t("contact.form.message")}
+        </Label>
+        <Textarea
+          id="cf-message"
+          rows={4}
+          placeholder={t("contact.form.messagePlaceholder")}
+          className="rounded-lg border-[#CBD5E1] bg-white px-3.5 py-3 text-[15px] focus-visible:ring-brand-deep"
+          {...register("message")}
+        />
+        {errors.message && <p className="text-sm text-red-700">{errors.message.message}</p>}
+      </div>
 
-        <div>
-          <Label
-            htmlFor="message"
-            className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2"
-          >
-            <MessageSquare className="h-4 w-4" />
-            {t("contactForm.fields.message")}
-          </Label>
-          <Textarea
-            id="message"
-            {...register("message")}
-            placeholder={t("contactForm.placeholders.message")}
-            rows={4}
-            className={errors.message ? "border-red-500" : ""}
-          />
-          {errors.message && (
-            <p className="text-red-500 text-sm mt-1">
-              {errors.message.message}
-            </p>
-          )}
-        </div>
+      <button
+        type="submit"
+        disabled={submitting}
+        className="inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-[10px] bg-brand-green text-base font-semibold text-brand-ink hover:bg-primary-dark disabled:opacity-60"
+      >
+        {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+        {submitting ? t("contact.form.submitting") : t("contact.form.submit")}
+      </button>
 
-        <div className="flex gap-3 pt-4">
-          {onClose && (
-            <Button
-              type="button"
-              variant="outline"
-              onClick={onClose}
-              className="flex-1"
-            >
-              {t("contactForm.buttons.cancel")}
-            </Button>
-          )}
-          <Button
-            type="submit"
-            disabled={isSubmitting}
-            className="flex-1 bg-primary hover:bg-primary-dark"
-          >
-            {isSubmitting ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                {t("contactForm.buttons.submitting")}
-              </>
-            ) : (
-              <>
-                <Send className="mr-2 h-4 w-4" />
-                {t("contactForm.buttons.submit")}
-              </>
-            )}
-          </Button>
-        </div>
-      </form>
-    </div>
+      {state === "error" && (
+        <p role="alert" className="text-sm leading-relaxed text-red-700">
+          {t("contact.form.error")}
+        </p>
+      )}
+
+      <p className="text-[13px] leading-relaxed text-brand-muted">{t("contact.form.note")}</p>
+    </form>
   );
-};
-
-export default ContactForm;
+}

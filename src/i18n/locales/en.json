@@ -1,213 +1,258 @@
 {
+  "meta": {
+    "title": "Codetastic · AI solutions for small and mid-sized businesses",
+    "description": "AI assistants, automation and custom software for small and mid-sized businesses. Fixed-price AI assessment. Based in Kelkheim near Frankfurt."
+  },
   "nav": {
-    "services": "Services",
-    "portfolio": "Portfolio",
-    "contact": "Contact",
-    "imprint": "Imprint",
-    "getStarted": "Get Started"
+    "tagline": "AI for small and mid-sized businesses.",
+    "leistungen": "Services",
+    "vorgehen": "How we work",
+    "referenzen": "Work",
+    "ueber": "About",
+    "cta": "Book a first call",
+    "ctaShort": "First call",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "language": "Switch language"
   },
   "hero": {
-    "profile": {
-      "imageAlt": "Martina - Frontend Developer",
-      "introduction": "Hello, I'm Martina, Web Developer at Codetastic GmbH. I implement projects technically and design user interfaces to make your website modern, clear and user-friendly."
+    "eyebrow": "AI solutions for small and mid-sized businesses",
+    "titleStart": "AI that actually",
+    "titleHighlight": "works in your business.",
+    "text": "We find the places where AI saves you time and money today, and we build them: from the first use case to day-to-day operation. No buzzwords, fixed prices, and me as your single point of contact.",
+    "primary": "Free first call (30 min)",
+    "secondary": "How we work",
+    "checks": {
+      "fixedPrice": "Fixed-price packages",
+      "gdpr": "GDPR-compliant, hosted in the EU",
+      "region": "Rhine-Main region and remote"
     },
-    "slide1": {
-      "title": "State of the Art",
-      "highlightedTitle": "Software Solutions",
-      "description": "We craft exceptional web applications and provide expert consulting services to transform your digital presence.",
-      "primaryButton": "Start Project",
-      "secondaryButton": "See Portfolio"
-    },
-    "slide2": {
-      "title": "Modern Development",
-      "highlightedTitle": "Best Practices",
-      "description": "Using cutting-edge technologies and agile methodologies to deliver robust and scalable solutions.",
-      "primaryButton": "Our Process",
-      "secondaryButton": "Technologies"
-    },
-    "slide3": {
-      "title": "Data-Driven",
-      "highlightedTitle": "Solutions",
-      "description": "Transform your business with intelligent analytics and data-driven decision making.",
-      "primaryButton": "Analytics",
-      "secondaryButton": "Case Studies"
-    },
-    "stats": {
-      "projects": {
-        "value": "50+",
-        "label": "Projects Completed"
+    "example": {
+      "label": "Example: inbox assistant",
+      "badge": "automatic",
+      "mailFrom": "New email · customer Müller GmbH",
+      "mailBody": "“Hi, we need 40 units of item 7731 in black by Friday, delivered to Hofheim. What would that cost?”",
+      "step": "AI reads the mail, checks stock and price list, drafts the quote",
+      "rows": {
+        "item": { "k": "Item", "v": "7731 · black · 40 pcs" },
+        "stock": { "k": "In stock", "v": "Yes, ships from warehouse" },
+        "delivery": { "k": "Delivery", "v": "Thu, 2 days before deadline" },
+        "offer": { "k": "Quote", "v": "Draft ready, waiting for approval" }
       },
-      "satisfaction": {
-        "value": "99%",
-        "label": "Client Satisfaction"
+      "approve": "Approve & send",
+      "edit": "Edit",
+      "note": "One of many possible solutions. We work out what makes sense for you in the first call."
+    }
+  },
+  "logos": {
+    "title": "Software we have built for, among others,"
+  },
+  "pains": {
+    "title": "Sound familiar?",
+    "intro": "Most businesses don't need an “AI strategy”. They need three fewer things that eat time every single day.",
+    "items": {
+      "manual": {
+        "title": "Quotes, invoices, emails: all by hand",
+        "text": "The same requests, the same answers, every day. Your best people type things up instead of selling."
       },
-      "support": {
-        "value": "24/7",
-        "label": "Support Available"
+      "knowledge": {
+        "title": "The knowledge lives in PDFs and heads",
+        "text": "Whoever needs an answer asks a colleague or searches for half an hour. When someone leaves, the knowledge leaves with them."
+      },
+      "ai": {
+        "title": "“We really should do something with AI”",
+        "text": "Everyone talks about it, nobody has time to check it out. And the fear of spending a lot of money on a toy is justified."
       }
-    }
-  },
-  "about": {
-    "title": "Why Choose <span class=\"text-primary\">Code Tastic</span>?",
-    "description": "We're not just developers - we're your technology partners. Our team combines technical expertise with business acumen to deliver solutions that achieve real results.",
-    "benefits": {
-      "customDevelopment": "Custom software development tailored to your needs",
-      "projectManagement": "Complete project management and support",
-      "modernTech": "Modern technologies and proven best practices",
-      "communication": "Transparent communication and regular updates"
-    },
-    "features": {
-      "expertTeam": "Expert Team",
-      "expertTeamDesc": "Experienced developers and consultants with years of industry experience",
-      "resultOriented": "Result-Oriented",
-      "resultOrientedDesc": "Focused on measurable results and business value",
-      "agileApproach": "Agile Approach",
-      "agileApproachDesc": "Fast, iterative development process with continuous collaboration"
-    }
-  },
-  "cta": {
-    "title": "Ready to Start Your Project?",
-    "description": "Let's discuss how we can help you transform your ideas into powerful software solutions.",
-    "buttons": {
-      "startToday": "Start Today",
-      "scheduleCall": "Schedule Call"
-    },
-    "features": {
-      "consultation": {
-        "value": "Free",
-        "label": "Initial Consultation"
-      },
-      "response": {
-        "value": "48h",
-        "label": "Response Time"
-      },
-      "guarantee": {
-        "value": "100%",
-        "label": "Satisfaction Guarantee"
-      }
-    }
-  },
-  "contactForm": {
-    "title": "Schedule a Meeting",
-    "description": "Get in touch with us for your next project",
-    "fields": {
-      "name": "Name",
-      "email": "Email",
-      "phone": "Phone Number",
-      "subject": "Subject",
-      "message": "Message"
-    },
-    "placeholders": {
-      "name": "Your full name",
-      "email": "your.email@example.com",
-      "phone": "+49 123 456789",
-      "subject": "What is your project about?",
-      "message": "Tell us about your project requirements..."
-    },
-    "buttons": {
-      "cancel": "Cancel",
-      "submit": "Request Meeting",
-      "submitting": "Submitting..."
-    },
-    "success": {
-      "title": "Thank you!",
-      "message": "We will get in touch with you shortly."
-    },
-    "validation": {
-      "nameMin": "Name must be at least 2 characters",
-      "emailInvalid": "Please enter a valid email address",
-      "subjectMin": "Subject must be at least 5 characters",
-      "messageMin": "Message must be at least 10 characters"
     }
   },
   "services": {
-    "title": "Our Services",
-    "sectionTitle": "Our <span>Services</span>",
-    "sectionDescription": "From concept to deployment, we provide comprehensive software development and consulting services tailored to your business needs.",
-    "webDev": {
-      "title": "Web Development",
-      "description": "Custom web applications built with cutting-edge technologies"
-    },
-    "consulting": {
-      "title": "IT Consulting",
-      "description": "Expert guidance for your digital transformation journey"
-    },
-    "mobileDev": {
-      "title": "Mobile Development",
-      "description": "Native and cross-platform mobile applications that engage users across all devices"
-    },
-    "cloudSolutions": {
-      "title": "Cloud Solutions",
-      "description": "Scalable cloud infrastructure and migration services for modern businesses"
-    },
-    "databaseDesign": {
-      "title": "Database Design",
-      "description": "Robust database architecture and optimization for high-performance applications"
-    },
-    "securitySolutions": {
-      "title": "Security Solutions",
-      "description": "Comprehensive security audits and implementation of best practices"
-    }
-  },
-  "portfolio": {
-    "title": "Our Portfolio",
-    "description": "Discover our latest projects showcasing innovative solutions and cutting-edge technologies",
-    "viewDetails": "View Details →",
-    "cta": {
-      "description": "Interested in working with us on your next project?",
-      "button": "Start Your Project"
-    },
-    "projects": {
-      "sporttotal": {
-        "title": "Sporttotal.tv",
-        "description": "Whitelabel Streaming Platform"
+    "eyebrow": "Services",
+    "title": "Four clear packages instead of consulting fog.",
+    "intro": "Every package has a fixed outcome, a fixed duration and a fixed price. You know what you get before you start.",
+    "items": {
+      "analysis": {
+        "badge": "1 · Start here",
+        "duration": "2 weeks · fixed price",
+        "title": "AI opportunity assessment",
+        "text": "We look at your workflows, talk to the people doing the work, and find the three places with the biggest leverage.",
+        "p1": "Prioritised use-case list with effort and benefit",
+        "p2": "Clickable prototype for the top use case",
+        "p3": "Roadmap and budget range for implementation",
+        "price": "€4,900 net",
+        "link": "Request an assessment →"
       },
-      "taleio": {
-        "title": "Taleio",
-        "description": "Personalized Audio Stories for Children"
+      "assistants": {
+        "badge": "2 · Most booked",
+        "duration": "4 to 8 weeks",
+        "title": "AI assistants & automation",
+        "text": "Assistants that process emails, documents and requests and write straight into your systems. For sales, service, accounting and purchasing.",
+        "p1": "Quote and order capture from emails",
+        "p2": "Chat assistant with your company knowledge (internal or for customers)",
+        "p3": "Integration with ERP, CRM, DATEV, Outlook and more",
+        "price": "from €9,900 net",
+        "link": "See examples →"
       },
-      "zattoo": {
-        "title": "Zattoo",
-        "description": "B2B Self-Service Streaming Platform"
+      "software": {
+        "badge": "3 · Custom",
+        "duration": "from 8 weeks",
+        "title": "Custom software with AI at its core",
+        "text": "When there is no off-the-shelf tool: web apps, portals and platforms with AI designed in from the start. We have built these for years, long before the hype.",
+        "p1": "Customer portals, internal tools, booking and admin systems",
+        "p2": "Web and mobile from one team",
+        "p3": "Clean handover, no vendor lock-in",
+        "price": "quote after assessment",
+        "link": "Our work →"
       },
-      "iti": {
-        "title": "ITI Solutions",
-        "description": "Digital Media Archive Implementation with own Content Management System"
-      },
-      "pianorooms": {
-        "title": "Piano Rooms",
-        "description": "Digital Platform for Music Room Bookings"
-      },
-      "placeholder": {
-        "title": "New Project",
-        "description": "Your logo next"
+      "operations": {
+        "badge": "4 · Ongoing",
+        "duration": "monthly, cancel anytime",
+        "title": "Operations, training & evolution",
+        "text": "An AI solution is not a project you finish. We run it, keep it current and get your team to actually use it.",
+        "p1": "Hosting in Germany or the EU, on your own premises if you prefer",
+        "p2": "Monitoring, model updates, cost control",
+        "p3": "Workshops for your team, no technical background needed",
+        "price": "from €490 / month",
+        "link": "Learn more →"
       }
     }
   },
-  "showcase": {
-    "title": "Website Optimization for All Devices",
-    "description": "We optimize your website for a variety of devices, ensuring perfect display across desktop, tablet, and mobile platforms.",
-    "mockup": {
-      "alt": "Responsive design mockup showing desktop, tablet and mobile views"
+  "process": {
+    "eyebrow": "How we work",
+    "title": "From the first call to a running system in four steps.",
+    "steps": {
+      "talk": {
+        "label": "Step 1 · 30 minutes",
+        "title": "First call",
+        "text": "You tell us where things get stuck. We tell you honestly whether AI helps here or whether a simpler solution will do. Free of charge."
+      },
+      "analysis": {
+        "label": "Step 2 · 2 weeks",
+        "title": "Opportunity assessment",
+        "text": "We review data, systems and workflows and build a first prototype. You see it before you invest."
+      },
+      "pilot": {
+        "label": "Step 3 · 4 to 8 weeks",
+        "title": "Pilot in real operations",
+        "text": "One team, one process, real data. Weekly check-ins, a measurable result at the end."
+      },
+      "rollout": {
+        "label": "Step 4 · ongoing",
+        "title": "Rollout & operations",
+        "text": "Roll out to further areas, train the team, run the system. You stay in control of data and costs."
+      }
+    }
+  },
+  "references": {
+    "eyebrow": "Work",
+    "title": "What we have built.",
+    "taleio": {
+      "kicker": "AI product · Taleio",
+      "title": "Personalised audio stories for children, fully AI-generated.",
+      "text": "Text, voice and images are created individually for each child. We built the platform, the app and the entire AI pipeline: models integrated, cost per story under control, content kept child-safe.",
+      "tag1": "LLM pipeline",
+      "tag2": "Text-to-speech",
+      "tag3": "Web & app"
     },
-    "features": {
-      "responsive": {
-        "title": "Fully Responsive",
-        "description": "Optimized for all screen sizes and devices"
+    "pianorooms": {
+      "kicker": "AI booking system · Piano Rooms",
+      "title": "Rehearsal rooms booked without anyone at the front desk.",
+      "text": "For piano-rooms.com we built a booking system that understands requests in plain language (“grand piano, Tuesday evening, two hours”), matches free rooms and time slots automatically and suggests the best fit. Bookings that follow the house rules are approved instantly; only special cases reach the team. A utilisation analysis shows which rooms sit empty and when, and suggests actions for slow hours.",
+      "tag1": "Automatic approval",
+      "tag2": "Utilisation analysis",
+      "tag3": "Web & mobile"
+    },
+    "zattoo": {
+      "kicker": "Platform · Zattoo",
+      "title": "B2B self-service for streaming partners",
+      "text": "Partners set up their offers themselves instead of email ping-pong with support."
+    },
+    "iti": {
+      "kicker": "Archive · ITI Solutions",
+      "title": "Digital media archive with its own CMS",
+      "text": "Thousands of documents searchable and findable. The foundation for any knowledge assistant."
+    }
+  },
+  "about": {
+    "eyebrow": "About Codetastic",
+    "title": "Software engineers from Kelkheim who build AI instead of talking about it.",
+    "text": "Codetastic has been around since 2011. We have built streaming platforms, booking systems and an AI product with thousands of users. We now bring that experience to businesses that have no IT department of their own, but the same problems.",
+    "name": "Florian Klotz, Managing Director",
+    "role": "Your direct contact, from the first call to day-to-day operation.",
+    "photoPending": "Photo coming soon",
+    "points": {
+      "contact": {
+        "title": "One point of contact",
+        "text": "You talk to the person who also builds. No project manager in between."
       },
-      "mobile": {
-        "title": "Mobile First",
-        "description": "Designed with mobile users as the priority"
+      "prices": {
+        "title": "Fixed prices",
+        "text": "No timesheet surprises. Every package has a price."
       },
-      "performance": {
-        "title": "High Performance",
-        "description": "Fast loading times and smooth interactions"
+      "data": {
+        "title": "Your data stays yours",
+        "text": "EU hosting, data processing agreements, models on your own hardware if you prefer."
+      },
+      "honest": {
+        "title": "Honest when AI won't help",
+        "text": "Sometimes a good form is enough. We will tell you that too."
+      }
+    }
+  },
+  "faq": {
+    "eyebrow": "Common questions",
+    "title": "What business owners ask us first.",
+    "items": {
+      "data": {
+        "q": "Will our customer data end up with OpenAI or Google?",
+        "a": "Only if you want it to. We work with European providers, data processing agreements, or models that run on your own server."
+      },
+      "cost": {
+        "q": "What does it cost?",
+        "a": "The opportunity assessment costs €4,900 net. A first assistant usually lands between €10,000 and €30,000, operations from €490 a month. After that you know exactly what implementation costs before you commit."
+      },
+      "it": {
+        "q": "We have no IT department. Does that still work?",
+        "a": "That is the normal case for our clients. We take care of operations and maintenance and train the people who work with it."
+      },
+      "speed": {
+        "q": "How soon do we see results?",
+        "a": "A prototype after two weeks, a pilot in real operations after four to eight. If it will take longer, we tell you in the first call."
       }
     }
   },
   "contact": {
-    "title": "Ready to Transform Your Business?",
-    "description": "Let's discuss how we can help you achieve your digital goals with our expertise in software development and consulting.",
-    "button": "Contact Us"
+    "eyebrow": "First call",
+    "title": "30 minutes about your business. No slides, no obligation.",
+    "text": "You describe what annoys you. By the end of the call we tell you whether and how AI helps, and roughly what it costs.",
+    "phone": "+49 151 25940453",
+    "email": "florian@codetastic.io",
+    "location": "Kelkheim near Frankfurt · on site in the Rhine-Main region, otherwise remote",
+    "callButton": "Or call directly",
+    "form": {
+      "name": "Name",
+      "company": "Company",
+      "contact": "Email or phone",
+      "message": "What costs you the most time right now?",
+      "messagePlaceholder": "e.g. writing quotes, checking invoices, answering customer requests …",
+      "submit": "Request a first call",
+      "submitting": "Sending …",
+      "note": "Reply within one business day. We use your details only to get back to you.",
+      "success": "Thank you! I will get back to you within one business day. – Florian",
+      "error": "That didn't work. Call me on +49 151 25940453 or write to florian@codetastic.io.",
+      "validation": {
+        "name": "Please enter your name",
+        "contact": "Please enter an email address or phone number",
+        "message": "Please describe briefly what it is about"
+      }
+    }
+  },
+  "footer": {
+    "address": "Codetastic GmbH · Am Reitplatz 2b · 65779 Kelkheim, Germany",
+    "imprint": "Imprint",
+    "privacy": "Privacy",
+    "linkedin": "LinkedIn"
+  },
+  "imprint": {
+    "title": "Imprint"
   }
 }
