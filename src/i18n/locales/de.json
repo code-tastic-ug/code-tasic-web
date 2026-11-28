@@ -153,6 +153,14 @@
       "tag2": "Text-to-Speech",
       "tag3": "Web & App"
     },
+    "pianorooms": {
+      "kicker": "KI-Buchungssystem · Piano Rooms",
+      "title": "Proberäume buchen, ohne dass jemand im Büro sitzt.",
+      "text": "Für piano-rooms.com haben wir ein Buchungssystem gebaut, das Anfragen in natürlicher Sprache versteht („Flügel, Dienstagabend, zwei Stunden“), freie Räume und Zeiten automatisch abgleicht und passende Slots vorschlägt. Buchungen, die zu den Regeln passen, werden sofort freigegeben; nur Sonderfälle landen beim Team. Eine Auslastungsanalyse zeigt, welche Räume wann leer stehen, und schlägt Aktionen für schwache Zeiten vor.",
+      "tag1": "Automatische Freigabe",
+      "tag2": "Auslastungsanalyse",
+      "tag3": "Web & Mobile"
+    },
     "zattoo": {
       "kicker": "Plattform · Zattoo",
       "title": "B2B-Self-Service für Streaming-Partner",

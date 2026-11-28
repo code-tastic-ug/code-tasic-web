@@ -153,6 +153,14 @@
       "tag2": "Text-to-speech",
       "tag3": "Web & app"
     },
+    "pianorooms": {
+      "kicker": "AI booking system · Piano Rooms",
+      "title": "Rehearsal rooms booked without anyone at the front desk.",
+      "text": "For piano-rooms.com we built a booking system that understands requests in plain language (“grand piano, Tuesday evening, two hours”), matches free rooms and time slots automatically and suggests the best fit. Bookings that follow the house rules are approved instantly; only special cases reach the team. A utilisation analysis shows which rooms sit empty and when, and suggests actions for slow hours.",
+      "tag1": "Automatic approval",
+      "tag2": "Utilisation analysis",
+      "tag3": "Web & mobile"
+    },
     "zattoo": {
       "kicker": "Platform · Zattoo",
       "title": "B2B self-service for streaming partners",

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Eyebrow, Section, SectionTitle } from "@/components/site/Section";
 
+const FEATURED = ["taleio", "pianorooms"] as const;
 const SMALL = ["zattoo", "iti"] as const;
 const TAGS = ["tag1", "tag2", "tag3"] as const;
 
@@ -17,34 +18,34 @@ export default function References() {
           <SectionTitle className="text-white">{t("references.title")}</SectionTitle>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
-          <article className={`${cardClass} gap-4 md:p-9`}>
-            <span className="text-[13px] font-semibold text-brand-green">{t("references.taleio.kicker")}</span>
-            <h3 className="text-2xl font-bold leading-snug text-white md:text-[28px]">
-              {t("references.taleio.title")}
-            </h3>
-            <p className="text-base leading-relaxed text-[#CBD5E1]">{t("references.taleio.text")}</p>
-            <ul className="mt-auto flex flex-wrap gap-2.5 pt-2">
-              {TAGS.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full border border-[#475569] px-3 py-1.5 text-[13px] text-[#CBD5E1]"
-                >
-                  {t(`references.taleio.${tag}`)}
-                </li>
-              ))}
-            </ul>
-          </article>
+        <div className="grid gap-6 md:grid-cols-2">
+          {FEATURED.map((key) => (
+            <article key={key} className={`${cardClass} gap-4 md:p-9`}>
+              <span className="text-[13px] font-semibold text-brand-green">{t(`references.${key}.kicker`)}</span>
+              <h3 className="text-2xl font-bold leading-snug text-white md:text-[28px]">
+                {t(`references.${key}.title`)}
+              </h3>
+              <p className="text-base leading-relaxed text-[#CBD5E1]">{t(`references.${key}.text`)}</p>
+              <ul className="mt-auto flex flex-wrap gap-2.5 pt-2">
+                {TAGS.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-full border border-[#475569] px-3 py-1.5 text-[13px] text-[#CBD5E1]"
+                  >
+                    {t(`references.${key}.${tag}`)}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
 
-          <div className="flex flex-col gap-6">
-            {SMALL.map((key) => (
-              <article key={key} className={`${cardClass} flex-1`}>
-                <span className="text-[13px] font-semibold text-brand-green">{t(`references.${key}.kicker`)}</span>
-                <h3 className="text-xl font-semibold leading-snug text-white">{t(`references.${key}.title`)}</h3>
-                <p className="text-[15px] leading-relaxed text-[#CBD5E1]">{t(`references.${key}.text`)}</p>
-              </article>
-            ))}
-          </div>
+          {SMALL.map((key) => (
+            <article key={key} className={cardClass}>
+              <span className="text-[13px] font-semibold text-brand-green">{t(`references.${key}.kicker`)}</span>
+              <h3 className="text-xl font-semibold leading-snug text-white">{t(`references.${key}.title`)}</h3>
+              <p className="text-[15px] leading-relaxed text-[#CBD5E1]">{t(`references.${key}.text`)}</p>
+            </article>
+          ))}
         </div>
       </div>
     </Section>
