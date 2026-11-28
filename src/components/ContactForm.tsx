@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -31,6 +31,18 @@ const fieldClass =
 export default function ContactForm() {
   const { t, i18n } = useTranslation();
   const [state, setState] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  // Signed timing token, fetched once when the visitor starts filling the form.
+  const tokenRequest = useRef<Promise<string> | null>(null);
+
+  const requestToken = () => {
+    if (!tokenRequest.current) {
+      tokenRequest.current = fetch("/api/contact-token")
+        .then((r) => (r.ok ? r.json() : {}))
+        .then((data: { token?: string }) => data.token ?? "")
+        .catch(() => "");
+    }
+    return tokenRequest.current;
+  };
 
   const {
     register,
@@ -44,12 +56,14 @@ export default function ContactForm() {
   const onSubmit = async (values: FormValues) => {
     setState("submitting");
     try {
+      const token = await requestToken();
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
           language: i18n.language?.startsWith("en") ? "en" : "de",
+          token,
         }),
       });
       if (response.ok) {
@@ -81,6 +95,7 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
+      onFocus={requestToken}
       noValidate
       className="relative flex flex-col gap-4 rounded-2xl border border-brand-line bg-brand-bg p-6 md:p-8"
     >

@@ -3,6 +3,13 @@ import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import ContactForm from "../ContactForm";
 
+const okFetch = (status = 200) =>
+  vi.spyOn(global, "fetch").mockImplementation(async (input) =>
+    String(input).includes("/api/contact-token")
+      ? new Response(JSON.stringify({ token: "tok" }), { status: 200 })
+      : new Response("{}", { status })
+  );
+
 const fill = async () => {
   await userEvent.type(screen.getByLabelText("Name"), "Anna Beispiel");
   await userEvent.type(screen.getByLabelText("E-Mail oder Telefon"), "anna@beispiel.de");
@@ -15,24 +22,23 @@ const fill = async () => {
 afterEach(() => vi.restoreAllMocks());
 
 it("blocks submit without required fields", async () => {
-  const fetchSpy = vi.spyOn(global, "fetch");
+  const fetchSpy = okFetch();
   render(<ContactForm />);
   await userEvent.click(screen.getByRole("button", { name: "Erstgespräch anfragen" }));
   expect(await screen.findByText("Bitte Ihren Namen eingeben")).toBeInTheDocument();
-  expect(fetchSpy).not.toHaveBeenCalled();
+  expect(fetchSpy.mock.calls.map((c) => String(c[0]))).not.toContain("/api/contact");
 });
 
 it("posts the new field set and shows inline success", async () => {
-  const fetchSpy = vi
-    .spyOn(global, "fetch")
-    .mockResolvedValue(new Response("{}", { status: 200 }));
+  const fetchSpy = okFetch();
   render(<ContactForm />);
   await fill();
   await userEvent.click(screen.getByRole("button", { name: "Erstgespräch anfragen" }));
   expect(await screen.findByRole("status")).toHaveTextContent(
     "Danke! Ich melde mich innerhalb eines Werktags."
   );
-  const body = JSON.parse((fetchSpy.mock.calls[0][1] as RequestInit).body as string);
+  const post = fetchSpy.mock.calls.find((c) => String(c[0]) === "/api/contact")!;
+  const body = JSON.parse((post[1] as RequestInit).body as string);
   expect(body).toEqual({
     name: "Anna Beispiel",
     company: "",
@@ -40,11 +46,12 @@ it("posts the new field set and shows inline success", async () => {
     message: "Angebote schreiben dauert ewig.",
     website: "",
     language: "de",
+    token: "tok",
   });
 });
 
 it("keeps the input and shows a fallback on server error", async () => {
-  vi.spyOn(global, "fetch").mockResolvedValue(new Response("{}", { status: 500 }));
+  okFetch(500);
   const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
   render(<ContactForm />);
   await fill();
@@ -54,4 +61,13 @@ it("keeps the input and shows a fallback on server error", async () => {
   expect(screen.getByRole("button", { name: "Erstgespräch anfragen" })).toBeEnabled();
   // A handled failure must not surface as an uncaught-looking error (Next's dev overlay shows console.error).
   expect(consoleError).not.toHaveBeenCalled();
+});
+
+it("fetches the form token once the visitor starts typing", async () => {
+  const fetchSpy = okFetch();
+  render(<ContactForm />);
+  expect(fetchSpy).not.toHaveBeenCalled();
+  await userEvent.type(screen.getByLabelText("Name"), "A");
+  await userEvent.type(screen.getByLabelText("Unternehmen"), "B");
+  expect(fetchSpy.mock.calls.filter((c) => String(c[0]).includes("/api/contact-token"))).toHaveLength(1);
 });

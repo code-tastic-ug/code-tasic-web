@@ -53,3 +53,11 @@ it("does not set replyTo for non-email contacts", () => {
   const { notification } = buildMails({ name: "A", contact: "<max@firma.de>", message: "hallo hallo", language: "de" }, env);
   expect(notification.replyTo).toBeUndefined();
 });
+
+it("does not echo the visitor's message in the auto reply (no backscatter)", () => {
+  const { autoReply } = buildMails(
+    { name: "A", contact: "a@b.de", message: "UNIQUE-MESSAGE-TEXT-123", language: "de" },
+    env
+  );
+  expect(autoReply!.html).not.toContain("UNIQUE-MESSAGE-TEXT-123");
+});

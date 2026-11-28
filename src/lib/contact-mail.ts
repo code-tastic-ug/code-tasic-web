@@ -38,14 +38,12 @@ const COPY = {
     subject: "Vielen Dank für Ihre Anfrage",
     greeting: "Hallo",
     body: "vielen Dank für Ihre Nachricht. Ich melde mich innerhalb eines Werktags bei Ihnen, damit wir einen Termin für das Erstgespräch finden.",
-    yourMessage: "Ihre Nachricht",
     closing: "Viele Grüße",
   },
   en: {
     subject: "Thank you for your request",
     greeting: "Hello",
     body: "thank you for your message. I will get back to you within one business day so we can find a time for the first call.",
-    yourMessage: "Your message",
     closing: "Best regards",
   },
 } as const;
@@ -91,10 +89,11 @@ export function buildMails(
         to: { email: data.contact.trim(), name: data.name.trim() },
         from: { email: env.from, name: "Florian Klotz, Codetastic" },
         subject: c.subject,
+        // Deliberately no echo of the visitor's message: an auto reply that repeats
+        // arbitrary text would let spammers relay content through this domain.
         html: wrap(
           `<p>${c.greeting} ${name},</p>` +
             `<p>${c.body}</p>` +
-            box(`<p style="margin: 0 0 6px;"><strong>${c.yourMessage}:</strong></p><p style="white-space: pre-wrap; margin: 0;">${message}</p>`) +
             `<p>${c.closing}<br>Florian Klotz<br>Codetastic GmbH · Kelkheim<br><a href="mailto:${env.to}" style="color: #1F7A4D;">${env.to}</a></p>`
         ),
       }

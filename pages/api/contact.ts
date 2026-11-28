@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import sgMail from "@sendgrid/mail";
 import { buildMails, type ContactRequest } from "@/lib/contact-mail";
+import { formSecret, verifyToken } from "@/lib/form-token";
 
 type ResponseData = { success?: boolean; error?: string };
 
@@ -18,11 +19,27 @@ export default async function handler(
     return res.status(405).json({ error: "Method Not Allowed" });
   }
 
-  const body = (req.body ?? {}) as Partial<ContactRequest> & { website?: unknown };
+  const body = (req.body ?? {}) as Partial<ContactRequest> & { website?: unknown; token?: unknown };
 
   // Honeypot: real visitors never see or fill this field.
   if (typeof body.website === "string" && body.website.trim() !== "") {
     return res.status(200).json({ success: true });
+  }
+
+  // Signed timing token: issued when the visitor starts typing (see /api/contact-token).
+  const secret = formSecret();
+  if (!secret) {
+    console.error("CONTACT_FORM_SECRET / SENDGRID_API_KEY is not set");
+    return res.status(500).json({ error: "Server configuration error" });
+  }
+  const verdict = verifyToken(typeof body.token === "string" ? body.token : "", secret);
+  if (verdict === "too_fast") {
+    // Filled in under three seconds: a bot. Pretend success so it learns nothing.
+    return res.status(200).json({ success: true });
+  }
+  if (verdict !== "ok") {
+    // Missing, forged or stale token: tell the client, the form shows the phone/e-mail fallback.
+    return res.status(400).json({ error: "Invalid form token" });
   }
 
   if (
