@@ -13,6 +13,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-[1120px] flex-col gap-5 text-sm text-brand-muted md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-1">
           <Wordmark size="sm" />
+          <span className="text-brand-text">{t("nav.tagline")}</span>
           <span>{t("footer.address")}</span>
         </div>
         <div className="flex flex-wrap items-center gap-6">

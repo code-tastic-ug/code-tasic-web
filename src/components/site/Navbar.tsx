@@ -25,11 +25,8 @@ export default function Navbar() {
         aria-label="Hauptnavigation"
         className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-3 px-5 lg:h-[76px] lg:gap-8 lg:px-20"
       >
-        <Link href="/" className="flex min-w-0 items-baseline gap-2.5 no-underline">
+        <Link href="/" className="flex shrink-0 items-center no-underline" aria-label="codetastic, zur Startseite">
           <Wordmark />
-          <span className="hidden whitespace-nowrap text-[13px] text-brand-muted xl:inline">
-            {t("nav.tagline")}
-          </span>
         </Link>
 
         <div className="hidden shrink-0 items-center gap-6 whitespace-nowrap text-[15px] font-medium lg:flex xl:gap-8">
