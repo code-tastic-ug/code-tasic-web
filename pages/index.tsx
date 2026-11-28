@@ -23,7 +23,7 @@ export default function Home() {
         <Services />
         <Process />
         <References />
-        <About />
+        <About photoSrc="/florian.jpg" />
         <Faq />
         <Contact />
       </main>
