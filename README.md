@@ -20,4 +20,4 @@ Siehe `.env.example`: `SENDGRID_API_KEY`, `FROM_EMAIL` (in SendGrid verifizierte
 
 ## Inhalte
 
-Alle Texte liegen in `src/i18n/locales/de.json` und `en.json`. Design-Spec und Umsetzungsplan unter `docs/superpowers/`.
+Alle Texte liegen in `src/i18n/locales/de.json` und `en.json`.
