@@ -14,7 +14,7 @@ export default function About({ photoSrc }: { photoSrc?: string }) {
             <img
               src={photoSrc}
               alt={t("about.name")}
-              className="aspect-[4/5] w-full rounded-2xl object-cover"
+              className="aspect-[4/5] w-full rounded-2xl border border-brand-line bg-brand-bg object-cover"
             />
           ) : (
             <div className="flex aspect-[4/5] w-full items-center justify-center rounded-2xl border border-dashed border-brand-green bg-brand-tint text-sm font-semibold text-brand-deep">
