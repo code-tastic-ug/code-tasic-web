@@ -21,6 +21,12 @@ if (!i18n.isInitialized) {
       useSuspense: false,
     },
   });
+} else {
+  // Dev server hot reload re-evaluates this module with fresh JSON while the
+  // i18next singleton (and the server render) keeps the old resources. Replacing
+  // the bundles keeps server and client markup identical after a locale edit.
+  i18n.addResourceBundle("de", "translation", de, true, true);
+  i18n.addResourceBundle("en", "translation", en, true, true);
 }
 
 export default i18n;
