@@ -23,16 +23,16 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-brand-line bg-white">
       <nav
         aria-label="Hauptnavigation"
-        className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-3 px-5 md:h-[76px] md:gap-6 md:px-20"
+        className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-3 px-5 lg:h-[76px] lg:gap-8 lg:px-20"
       >
         <Link href="/" className="flex min-w-0 items-baseline gap-2.5 no-underline">
           <Wordmark />
-          <span className="hidden text-[13px] text-brand-muted lg:inline">
+          <span className="hidden whitespace-nowrap text-[13px] text-brand-muted xl:inline">
             {t("nav.tagline")}
           </span>
         </Link>
 
-        <div className="hidden items-center gap-8 text-[15px] font-medium md:flex">
+        <div className="hidden shrink-0 items-center gap-6 whitespace-nowrap text-[15px] font-medium lg:flex xl:gap-8">
           {LINKS.map(([key, href]) => (
             <Link key={key} href={href} className="text-brand-ink hover:text-brand-deep">
               {t(`nav.${key}`)}
@@ -44,7 +44,7 @@ export default function Navbar() {
           </Link>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
           <Link href="/#kontakt" className={`${ctaClass} hidden h-11 px-3 text-sm min-[340px]:inline-flex`}>
             {t("nav.ctaShort")}
           </Link>
@@ -61,7 +61,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-brand-line bg-white md:hidden">
+        <div className="border-t border-brand-line bg-white lg:hidden">
           <div className="mx-auto flex max-w-[1120px] flex-col px-5 py-3">
             {LINKS.map(([key, href]) => (
               <Link

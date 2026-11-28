@@ -1,7 +1,7 @@
 // Logotype as SVG so the brand green is a graphic, not body text (WCAG logotype exception).
 // Scales with CSS height; the viewBox keeps the aspect ratio (150:26).
 export default function Wordmark({ size = "md" }: { size?: "md" | "sm" }) {
-  const heightClass = size === "md" ? "h-5 md:h-[26px]" : "h-5";
+  const heightClass = size === "md" ? "h-5 lg:h-7" : "h-5";
   return (
     <svg
       role="img"
